@@ -1,0 +1,19 @@
+08:51:12 (I) 訊息 : Init - PR030000000001
+08:51:13 (I) 訊息 : Read_Info_0
+08:52:18 (I) 訊息 : Init - PR030000000001
+08:52:19 (I) 訊息 : Read_Info_0
+08:52:36 (I) 訊息 : Init - PR030000000001
+08:52:37 (I) 訊息 : Read_Info_0
+08:53:09 (I) 訊息 : Init - PR030000000001
+08:53:10 (I) 訊息 : Read_Info_0
+08:53:12 (I) 訊息 : last_version:65537FW_Version:16777472
+08:53:12 (I) 訊息 : Write_Test_Parameter
+08:53:12 (I) 訊息 : Reset
+08:53:14 (I) 訊息 : Read_Info_2
+08:53:39 (I) 訊息 : Output_Report
+08:53:46 (E) [127.0.0.1] GetDeviceIndex : 資料庫Connect失敗!!
+09:00:35 (I) 訊息 : Init - PR030000000001
+09:00:36 (I) 訊息 : Read_Info_0
+09:01:05 (I) 訊息 : Output_Report
+13:30:34 (I) 訊息 : Init - PR030000000001
+13:30:35 (I) 訊息 : Read_Info_0

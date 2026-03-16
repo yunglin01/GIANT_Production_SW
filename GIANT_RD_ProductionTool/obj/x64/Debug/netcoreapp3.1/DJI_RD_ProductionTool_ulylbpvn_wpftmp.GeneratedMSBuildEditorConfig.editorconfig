@@ -1,0 +1,8 @@
+is_global = true
+build_property.RootNamespace = DJI_RD_ProductionTool
+build_property.ProjectDir = D:\Code\GIANT\GIANT_RD_ProductionTool_20260306\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.CsWinRTUseWindowsUIXamlProjections = false
+build_property.EffectiveAnalysisLevelStyle = 
+build_property.EnableCodeStyleSeverity = 

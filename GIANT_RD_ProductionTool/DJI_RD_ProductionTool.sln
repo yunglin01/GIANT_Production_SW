@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.32407.337
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DJI_RD_ProductionTool", "DJI_RD_ProductionTool.csproj", "{A5FE6F5A-87D1-419B-A507-F86CE6ED8154}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Debug|x64 = Debug|x64
+		Release|Any CPU = Release|Any CPU
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A5FE6F5A-87D1-419B-A507-F86CE6ED8154}.Debug|Any CPU.ActiveCfg = Debug|x64
+		{A5FE6F5A-87D1-419B-A507-F86CE6ED8154}.Debug|Any CPU.Build.0 = Debug|x64
+		{A5FE6F5A-87D1-419B-A507-F86CE6ED8154}.Debug|x64.ActiveCfg = Debug|x64
+		{A5FE6F5A-87D1-419B-A507-F86CE6ED8154}.Debug|x64.Build.0 = Debug|x64
+		{A5FE6F5A-87D1-419B-A507-F86CE6ED8154}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A5FE6F5A-87D1-419B-A507-F86CE6ED8154}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A5FE6F5A-87D1-419B-A507-F86CE6ED8154}.Release|x64.ActiveCfg = Release|x64
+		{A5FE6F5A-87D1-419B-A507-F86CE6ED8154}.Release|x64.Build.0 = Release|x64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {353B4F8D-39B9-4440-9DEC-AD0EAFD291DB}
+	EndGlobalSection
+EndGlobal

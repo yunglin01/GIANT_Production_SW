@@ -1,0 +1,157 @@
+﻿<Window x:Class="testwork.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="GIANT_RD產測程式"
+        Height="650"
+        Width="600"
+        Closing="Window_Closing"
+        WindowStartupLocation="CenterScreen">
+    <Viewbox Stretch="Uniform">
+        <Canvas Width="400"
+                Height="400">
+            <Grid ScrollViewer.HorizontalScrollBarVisibility="Visible"
+                  Width="400"
+                  Height="400"
+                  Canvas.Top="0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="1*" />
+                    <RowDefinition Height="1*" />
+                    <RowDefinition Height="10*" />
+                    <RowDefinition Height="1*" />
+                </Grid.RowDefinitions>
+                <Grid Grid.Row="0">
+                    <Label x:Name="lblStepID"
+                           Content="站點"
+                           FontSize="18"
+                           Background="#FFF3C40D"
+                           MouseUp="lblStepID_MouseUp" />
+                </Grid>
+                <Grid Grid.Row="1">
+                    <Label x:Name="lblTestTime"
+                           Content="測試時間："
+                           FontSize="18"
+                           Background="#FFF3C40D"
+                           MouseUp="lblTestTime_MouseUp" />
+                </Grid>
+                <Grid Grid.Row="2">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="1.5*" />
+                        <RowDefinition Height="2*" />
+                        <RowDefinition Height="1*" />
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition x:Name="rowTestNumber" />
+                            <RowDefinition x:Name="rowSerialNumber" />
+                            <RowDefinition x:Name="rowGearBoxSerialNumber" />
+                            <RowDefinition x:Name="rowOperator" />
+                        </Grid.RowDefinitions>
+
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition />
+                            <ColumnDefinition Width="3*" />
+                        </Grid.ColumnDefinitions>
+
+                        <Label x:Name="lblTestNumber"
+                               Content="檢驗單號："
+                               FontFamily="Arial"
+                               HorizontalAlignment="Left"
+                               VerticalAlignment="Center"
+                               Grid.Row="0"
+                               Grid.Column="0" />
+
+                        <TextBox x:Name="txtTestNumber"
+                                 FontFamily="Arial"
+                                 Margin="0,0,5,0"
+                                 HorizontalAlignment="Stretch"
+                                 VerticalAlignment="Center"
+                                 IsEnabled="False"
+                                 Grid.Row="0"
+                                 Grid.Column="1" />
+
+                        <Label x:Name="lblSerialNumber"
+                               Content="電路板號："
+                               FontFamily="Arial"
+                               HorizontalAlignment="Left"
+                               VerticalAlignment="Center"
+                               Grid.Row="1"
+                               Grid.Column="0" />
+
+                        <TextBox x:Name="txtSerialNumber"
+                                 FontFamily="Arial"
+                                 Margin="0,0,5,0"
+                                 HorizontalAlignment="Stretch"
+                                 VerticalAlignment="Center"
+                                 IsEnabled="False"
+                                 Grid.Row="1"
+                                 Grid.Column="1" />
+
+                        <Label x:Name="lblGearBoxSerialNumber"
+                               Content="齒輪箱流水號："
+                               FontFamily="Arial"
+                               HorizontalAlignment="Left"
+                               VerticalAlignment="Center"
+                               Grid.Row="2"
+                               Grid.Column="0" />
+
+                        <TextBox x:Name="txtGearBoxSerialNumber"
+                                 FontFamily="Arial"
+                                 Margin="0,0,5,0"
+                                 HorizontalAlignment="Stretch"
+                                 VerticalAlignment="Center"
+                                 IsEnabled="False"
+                                 Grid.Row="2"
+                                 Grid.Column="1" />
+
+                        <Label Content="操作人員："
+                               FontFamily="Arial"
+                               HorizontalAlignment="Left"
+                               VerticalAlignment="Center"
+                               Grid.Row="3"
+                               Grid.Column="0" />
+
+                        <TextBox x:Name="txtOperator"
+                                 FontFamily="Arial"
+                                 Margin="0,0,5,0"
+                                 HorizontalAlignment="Stretch"
+                                 VerticalAlignment="Center"
+                                 IsEnabled="False"
+                                 Grid.Row="3"
+                                 Grid.Column="1" />
+
+                    </Grid>
+
+                    <Grid Grid.Row="1">
+                        <TextBox x:Name="txtInformationBox"
+                                 FontFamily="Arial"
+                                 Margin="5,5,5,5"
+                                 TextWrapping="Wrap"
+                                 IsReadOnly="True"
+                                 VerticalScrollBarVisibility="Auto"
+                                 ScrollViewer.CanContentScroll="True" />
+                    </Grid>
+
+                    <Grid Grid.Row="2">
+                        <Label x:Name="lblResult"
+                               FontFamily="Arial"
+                               Content=""
+                               Margin="5,5,5,5"
+                               FontSize="24"
+                               Background="White"
+                               HorizontalContentAlignment="Center"
+                               VerticalContentAlignment="Center" />
+                    </Grid>
+                </Grid>
+
+                <Grid Grid.Row="3">
+                    <StatusBar x:Name="statusBar">
+                    </StatusBar>
+                </Grid>
+            </Grid>
+        </Canvas>
+    </Viewbox>
+</Window>

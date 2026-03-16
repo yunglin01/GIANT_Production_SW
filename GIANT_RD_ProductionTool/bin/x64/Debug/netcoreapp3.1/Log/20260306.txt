@@ -1,0 +1,60 @@
+09:09:07 (I) 訊息 : Init - PR030000000001
+09:09:08 (I) 訊息 : Read_Info_0
+09:16:49 (I) 訊息 : Init - PR030000000001
+09:16:50 (I) 訊息 : Read_Info_0
+09:21:10 (I) 訊息 : Init - PR030000000001
+09:21:11 (I) 訊息 : Read_Info_0
+09:21:40 (I) 訊息 : Output_Report
+09:21:47 (E) [127.0.0.1] GetDeviceIndex : 資料庫Connect失敗!!
+09:27:43 (I) 訊息 : Init - PR030000000001
+09:27:44 (I) 訊息 : Read_Info_0
+09:40:09 (I) 訊息 : Init - PR030000000001
+09:40:10 (I) 訊息 : Read_Info_0
+09:40:39 (I) 訊息 : Output_Report
+09:40:46 (E) [127.0.0.1] GetDeviceIndex : 資料庫Connect失敗!!
+09:46:37 (I) 訊息 : Init - PR030000000001
+09:46:38 (I) 訊息 : Read_Info_0
+09:47:49 (I) 訊息 : Init - PR030000000001
+09:47:50 (I) 訊息 : Read_Info_0
+09:48:19 (I) 訊息 : Output_Report
+09:48:26 (E) [127.0.0.1] GetDeviceIndex : 資料庫Connect失敗!!
+09:48:42 (I) 訊息 : Init - PR030000000001
+09:48:43 (I) 訊息 : Read_Info_0
+09:49:12 (I) 訊息 : Output_Report
+09:49:18 (E) [127.0.0.1] GetDeviceIndex : 資料庫Connect失敗!!
+10:05:17 (I) 訊息 : Init - PR030000000001
+10:05:18 (I) 訊息 : Read_Info_0
+10:07:56 (I) 訊息 : Init - PR030000000001
+10:07:57 (I) 訊息 : Read_Info_0
+10:09:22 (I) 訊息 : Init - PR030000000001
+10:09:23 (I) 訊息 : Read_Info_0
+10:11:57 (I) 訊息 : Init - PR030000000001
+10:11:58 (I) 訊息 : Read_Info_0
+10:12:26 (I) 訊息 : Init - PR030000000001
+10:12:26 (I) 訊息 : Read_Info_0
+10:12:51 (I) 訊息 : Init - PR030000000001
+10:12:52 (I) 訊息 : Read_Info_0
+10:21:01 (I) 訊息 : Init - PR030000000001
+10:21:02 (I) 訊息 : Read_Info_0
+10:22:36 (I) 訊息 : Init - PR030000000001
+10:22:37 (I) 訊息 : Read_Info_0
+10:23:06 (I) 訊息 : Output_Report
+10:23:12 (E) [127.0.0.1] GetDeviceIndex : 資料庫Connect失敗!!
+10:25:00 (I) 訊息 : Init - PR030000000001
+10:25:01 (I) 訊息 : Read_Info_0
+10:25:30 (I) 訊息 : Output_Report
+10:25:30 (E) [127.0.0.1] GetDeviceIndex : 資料庫Connect失敗!!
+10:32:42 (I) 訊息 : Init - PR030000000001
+10:32:44 (I) 訊息 : Read_Info_0
+10:33:09 (I) 訊息 : Init - PR030000000001
+10:33:10 (I) 訊息 : Read_Info_0
+10:33:27 (I) 訊息 : Init - PR030000000001
+10:33:28 (I) 訊息 : Read_Info_0
+10:33:57 (I) 訊息 : Output_Report
+10:34:03 (E) [127.0.0.1] GetDeviceIndex : 資料庫Connect失敗!!
+10:36:01 (I) 訊息 : Init - PR030000000001
+10:36:02 (I) 訊息 : Read_Info_0
+10:36:31 (I) 訊息 : Output_Report
+10:36:37 (E) [127.0.0.1] GetDeviceIndex : 資料庫Connect失敗!!
+11:07:33 (I) 訊息 : Init - PR030000000001
+11:07:34 (I) 訊息 : Read_Info_0

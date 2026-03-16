@@ -1,0 +1,214 @@
+09:20:40 (I) 訊息 : Init - PR030000000001
+09:20:41 (I) 訊息 : Read_Info_0
+09:20:44 (I) 訊息 : last_version:0FW_Version:16777472
+09:26:46 (I) 訊息 : Init - PR030000000001
+09:26:48 (I) 訊息 : Read_Info_0
+09:26:50 (I) 訊息 : last_version:0FW_Version:16777472
+09:30:23 (I) 訊息 : Init - PR030000000001
+09:30:24 (I) 訊息 : Read_Info_0
+09:30:27 (I) 訊息 : last_version:0FW_Version:16777472
+10:28:50 (I) 訊息 : Init - PR030000000001
+10:28:51 (I) 訊息 : Read_Info_0
+10:29:16 (I) 訊息 : Init - PR030000000001
+10:29:17 (I) 訊息 : Read_Info_0
+10:29:20 (I) 訊息 : last_version:0FW_Version:16777472
+10:43:04 (I) 訊息 : Init - PR030000000001
+10:43:05 (I) 訊息 : Read_Info_0
+10:45:31 (I) 訊息 : Init - PR030000000001
+10:45:32 (I) 訊息 : Read_Info_0
+10:46:01 (I) 訊息 : Output_Report
+10:46:15 (I) 訊息 : Init - PR030000000001
+10:46:16 (I) 訊息 : Read_Info_0
+11:04:09 (I) 訊息 : Output_Report
+11:04:09 (I) 訊息 : last_version:0FW_Version:16777472
+11:04:15 (E) [127.0.0.1] GetDeviceIndex : 資料庫Connect失敗!!
+11:04:15 (I) 訊息 : Init - PR030000000001
+11:04:16 (I) 訊息 : Read_Info_0
+11:05:35 (I) 訊息 : Init - PR030000000001
+11:05:36 (I) 訊息 : Read_Info_0
+11:05:55 (I) 訊息 : Init - PR030000000001
+11:05:56 (I) 訊息 : Read_Info_0
+11:06:25 (I) 訊息 : Output_Report
+11:06:32 (E) [127.0.0.1] GetDeviceIndex : 資料庫Connect失敗!!
+11:06:40 (I) 訊息 : Init - PR030000000001
+11:06:41 (I) 訊息 : Read_Info_0
+11:07:10 (I) 訊息 : Output_Report
+11:07:17 (E) [127.0.0.1] GetDeviceIndex : 資料庫Connect失敗!!
+11:08:02 (I) 訊息 : Init - PR030000000001
+11:08:03 (I) 訊息 : Read_Info_0
+11:08:05 (I) 訊息 : last_version:0FW_Version:16777472
+11:09:08 (I) 訊息 : Init - PR030000000001
+11:09:09 (I) 訊息 : Read_Info_0
+11:14:03 (I) 訊息 : Output_Report
+11:24:06 (I) 訊息 : Init - PR030000000001
+11:24:21 (I) 訊息 : Init - PR030000000001
+11:24:22 (I) 訊息 : Read_Info_0
+11:24:35 (I) 訊息 : Init - PR030000000001
+11:24:36 (I) 訊息 : Read_Info_0
+11:25:22 (I) 訊息 : Output_Report
+11:37:13 (I) 訊息 : Init - PR030000000001
+11:37:25 (I) 訊息 : Init - PR030000000001
+11:37:25 (I) 訊息 : Read_Info_0
+11:37:42 (I) 訊息 : Init - PR030000000001
+11:37:43 (I) 訊息 : Read_Info_0
+11:37:55 (I) 訊息 : Output_Report
+11:37:55 (E) [127.0.0.1] GetDeviceIndex : 資料庫Connect失敗!!
+11:38:11 (I) 訊息 : Init - PR030000000001
+11:38:12 (I) 訊息 : Read_Info_0
+11:39:46 (I) 訊息 : Init - PR030000000001
+11:39:49 (I) 訊息 : Init - PR030000000001
+11:40:02 (I) 訊息 : Init - PR030000000001
+11:40:25 (I) 訊息 : Init - PR030000000001
+11:40:26 (I) 訊息 : Read_Info_0
+11:41:22 (I) 訊息 : Init - PR030000000001
+11:41:23 (I) 訊息 : Read_Info_0
+11:41:34 (I) 訊息 : Init - PR030000000001
+11:41:35 (I) 訊息 : Read_Info_0
+11:42:10 (I) 訊息 : Output_Report
+14:27:34 (I) 訊息 : Init - PR030000000001
+14:27:45 (I) 訊息 : Init - PR030000000001
+14:27:46 (I) 訊息 : Read_Info_0
+14:29:39 (I) 訊息 : Output_Report
+14:31:36 (I) 訊息 : Init - PR030000000001
+14:31:37 (I) 訊息 : Read_Info_0
+14:33:57 (I) 訊息 : Init - PR030000000001
+14:33:58 (I) 訊息 : Read_Info_0
+14:35:07 (I) 訊息 : Init - PR030000000001
+14:35:08 (I) 訊息 : Read_Info_0
+14:35:33 (I) 訊息 : Init - PR030000000001
+14:35:34 (I) 訊息 : Read_Info_0
+14:35:37 (I) 訊息 : Output_Report
+14:35:43 (E) [127.0.0.1] GetDeviceIndex : 資料庫Connect失敗!!
+14:35:44 (I) 訊息 : Init - PR030000000001
+14:35:44 (I) 訊息 : Read_Info_0
+14:36:07 (I) 訊息 : Init - PR030000000001
+14:36:08 (I) 訊息 : Read_Info_0
+14:38:38 (I) 訊息 : Init - PR030000000001
+14:38:39 (I) 訊息 : Read_Info_0
+14:39:12 (I) 訊息 : Init - PR030000000001
+14:39:13 (I) 訊息 : Read_Info_0
+14:39:16 (I) 訊息 : last_version:65537FW_Version:16777472
+14:39:16 (I) 訊息 : Write_Test_Parameter
+14:39:16 (I) 訊息 : Reset
+14:39:18 (I) 訊息 : Read_Info_2
+14:39:42 (I) 訊息 : Output_Report
+14:39:43 (E) [127.0.0.1] GetDeviceIndex : 資料庫Connect失敗!!
+14:41:35 (I) 訊息 : Init - PR030000000001
+14:41:36 (I) 訊息 : Read_Info_0
+14:41:38 (I) 訊息 : last_version:65537FW_Version:16777472
+14:41:38 (I) 訊息 : Write_Test_Parameter
+14:41:38 (I) 訊息 : Reset
+14:41:41 (I) 訊息 : Read_Info_2
+14:42:05 (I) 訊息 : Output_Report
+14:42:11 (E) [127.0.0.1] GetDeviceIndex : 資料庫Connect失敗!!
+14:51:13 (I) 訊息 : Init - PR030000000001
+14:51:13 (I) 訊息 : Read_Info_0
+14:51:43 (I) 訊息 : Output_Report
+14:51:49 (E) [127.0.0.1] GetDeviceIndex : 資料庫Connect失敗!!
+14:51:55 (I) 訊息 : Init - PR030000000001
+14:51:56 (I) 訊息 : Read_Info_0
+14:52:25 (I) 訊息 : Output_Report
+14:52:31 (E) [127.0.0.1] GetDeviceIndex : 資料庫Connect失敗!!
+14:54:30 (I) 訊息 : Init - PR030000000001
+14:54:31 (I) 訊息 : Read_Info_0
+14:54:34 (I) 訊息 : Init - PR030000000001
+14:54:35 (I) 訊息 : Read_Info_0
+14:54:37 (I) 訊息 : last_version:65537FW_Version:16777472
+14:54:37 (I) 訊息 : Write_Test_Parameter
+14:54:37 (I) 訊息 : Reset
+14:54:40 (I) 訊息 : Read_Info_2
+14:55:00 (I) 訊息 : Output_Report
+14:55:06 (E) [127.0.0.1] GetDeviceIndex : 資料庫Connect失敗!!
+15:12:36 (I) 訊息 : Init - PR030000000001
+15:55:20 (I) 訊息 : Init - PR030000000001
+15:55:21 (I) 訊息 : Read_Info_0
+15:55:52 (I) 訊息 : Output_Report
+15:55:55 (E) [192.168.191.168] GetDeviceIndex : ExecuteNonQuery requires an open and available Connection. The connection's current state is closed.
+15:56:29 (I) 訊息 : Init - PR030000000001
+15:56:30 (I) 訊息 : Read_Info_0
+15:59:31 (I) 訊息 : Init - PR030000000001
+15:59:32 (I) 訊息 : Read_Info_0
+15:59:45 (I) 訊息 : Init - PR030000000001
+15:59:46 (I) 訊息 : Read_Info_0
+16:00:15 (I) 訊息 : Output_Report
+16:00:21 (E) [127.0.0.1] GetDeviceIndex : 資料庫Connect失敗!!
+16:01:27 (I) 訊息 : Init - PR030000000001
+16:01:28 (I) 訊息 : Read_Info_0
+16:01:31 (I) 訊息 : last_version:65537FW_Version:16777472
+16:01:31 (I) 訊息 : Write_Test_Parameter
+16:01:31 (I) 訊息 : Reset
+16:01:33 (I) 訊息 : Read_Info_2
+16:01:57 (I) 訊息 : Output_Report
+16:02:04 (E) [127.0.0.1] GetDeviceIndex : 資料庫Connect失敗!!
+16:02:32 (I) 訊息 : Init - PR030000000001
+16:02:33 (I) 訊息 : Read_Info_0
+16:02:36 (I) 訊息 : last_version:65537FW_Version:16777472
+16:02:36 (I) 訊息 : Write_Test_Parameter
+16:02:36 (I) 訊息 : Reset
+16:02:55 (I) 訊息 : Init - PR030000000001
+16:02:56 (I) 訊息 : Read_Info_0
+16:02:59 (I) 訊息 : last_version:65537FW_Version:16777472
+16:02:59 (I) 訊息 : Write_Test_Parameter
+16:02:59 (I) 訊息 : Reset
+16:03:01 (I) 訊息 : Read_Info_2
+16:05:06 (I) 訊息 : Init - PR030000000001
+16:05:08 (I) 訊息 : Read_Info_0
+16:06:59 (I) 訊息 : Init - PR030000000001
+16:07:00 (I) 訊息 : Read_Info_0
+16:07:29 (I) 訊息 : Output_Report
+16:07:30 (E) [127.0.0.1] GetDeviceIndex : 資料庫Connect失敗!!
+16:45:03 (I) 訊息 : Init - PR030000000001
+16:45:04 (I) 訊息 : Read_Info_0
+16:46:06 (I) 訊息 : Init - PR030000000001
+16:46:07 (I) 訊息 : Read_Info_0
+16:51:27 (I) 訊息 : Output_Report
+16:53:47 (I) 訊息 : Init - PR030000000001
+16:53:48 (I) 訊息 : Read_Info_0
+16:53:51 (I) 訊息 : last_version:65537FW_Version:16777472
+16:53:51 (I) 訊息 : Write_Test_Parameter
+16:53:51 (I) 訊息 : Reset
+16:54:14 (I) 訊息 : Init - PR030000000001
+16:54:15 (I) 訊息 : Read_Info_0
+16:54:18 (I) 訊息 : last_version:65537FW_Version:16777472
+16:54:18 (I) 訊息 : Write_Test_Parameter
+16:54:18 (I) 訊息 : Reset
+16:54:20 (I) 訊息 : Read_Info_2
+16:54:44 (I) 訊息 : Output_Report
+16:54:45 (E) [127.0.0.1] GetDeviceIndex : 資料庫Connect失敗!!
+17:05:42 (I) 訊息 : Init - PR030000000001
+17:05:43 (I) 訊息 : Read_Info_0
+17:06:12 (I) 訊息 : Output_Report
+17:06:16 (I) 訊息 : Init - PR030000000001
+17:06:16 (I) 訊息 : Read_Info_0
+17:19:01 (I) 訊息 : Init - PR030000000001
+17:19:02 (I) 訊息 : Read_Info_0
+17:23:42 (I) 訊息 : Init - PR030000000001
+17:23:43 (I) 訊息 : Read_Info_0
+17:24:41 (I) 訊息 : Init - PR030000000001
+17:24:42 (I) 訊息 : Read_Info_0
+17:25:11 (I) 訊息 : Output_Report
+17:25:17 (E) [127.0.0.1] GetDeviceIndex : 資料庫Connect失敗!!
+17:25:33 (I) 訊息 : Init - PR030000000001
+17:25:34 (I) 訊息 : Read_Info_0
+17:26:47 (I) 訊息 : Init - PR030000000001
+17:26:48 (I) 訊息 : Read_Info_0
+17:27:13 (I) 訊息 : Init - PR030000000001
+17:27:14 (I) 訊息 : Read_Info_0
+17:27:17 (I) 訊息 : Output_Report
+17:27:24 (E) [127.0.0.1] GetDeviceIndex : 資料庫Connect失敗!!
+17:27:25 (I) 訊息 : Init - PR030000000001
+17:27:26 (I) 訊息 : Read_Info_0
+17:27:55 (I) 訊息 : Output_Report
+17:28:01 (E) [127.0.0.1] GetDeviceIndex : 資料庫Connect失敗!!
+17:30:09 (I) 訊息 : Init - PR030000000001
+17:30:10 (I) 訊息 : Read_Info_0
+17:49:37 (I) 訊息 : Init - PR030000000001
+17:49:38 (I) 訊息 : Read_Info_0
+17:50:00 (I) 訊息 : Init - PR030000000001
+17:50:01 (I) 訊息 : Read_Info_0
+17:50:17 (I) 訊息 : Init - PR030000000001
+17:50:17 (I) 訊息 : Read_Info_0
+17:50:49 (I) 訊息 : Init - PR030000000001
+17:50:50 (I) 訊息 : Read_Info_0
+17:53:40 (I) 訊息 : Init - PR030000000001
+17:53:41 (I) 訊息 : Read_Info_0
