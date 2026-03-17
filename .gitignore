@@ -1,0 +1,22 @@
+# 忽略所有 bin 和 obj 資料夾
+bin/
+obj/
+
+# 忽略 Visual Studio 設定檔
+.vs/
+.vscode/
+.idea/
+
+# 忽略 NuGet 套件檔案
+packages/
+
+# 忽略專案的構建結果
+*.exe
+*.dll
+*.pdb
+
+# 忽略其他臨時檔案
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
