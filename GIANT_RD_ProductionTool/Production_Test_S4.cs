@@ -60,7 +60,7 @@ namespace testwork
 
 		const double target = -0.64;
 		const double kp = 100;
-		const int idx5_encoderCalValue = 2077;
+		const int idx5_encoderCalValue = 2047;
 
 		bool is_read_Status = false;
 		bool is_read_MacAdde = false;
@@ -192,7 +192,7 @@ namespace testwork
 					{
 						Debug.WriteLine("Read_Info");
 						onShow_StatusBar("Read_Info");
-						oProtocolManager.DoConnect(CAN_TYPE.CAN_FD_500K);
+						oProtocolManager.DoConnect(CAN_TYPE.CAN_20_500K);
 						break;
 					}
 				case test_step_S4.Set_Speed:

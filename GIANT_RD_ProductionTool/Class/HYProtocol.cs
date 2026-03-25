@@ -27,13 +27,13 @@ internal static class Generic_Protocol
     public enum ID
     {
         //Free CANFD ID : 0x630-0x639 for GIANT
-        DJI_JOIN_REQ = 0x701,  //原本方法
+        //DJI_JOIN_REQ = 0x701,  //原本方法
         GIANT_GEN_CAN_RD_STATE_ID = 0x630,
         GIANT_GEN_CAN_RD_DFU_ID = 0x631,
         GIANT_GEN_CAN_RD_SHIFTING_ID = 0x632,
         GIANT_GEN_CAN_RD_ADJ_REQ_ID = 0x633,
         //ADJ_RSP = 0x7A3,  //原本方法
-		GIANT_GEN_CAN_TRP_CMD_REQ_ID = 0x634,
+        GIANT_GEN_CAN_TRP_CMD_REQ_ID = 0x634,
         GIANT_GEN_CAN_TRP_CMD_RSP_ID = 0x635,
     };
 

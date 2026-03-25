@@ -37,6 +37,7 @@ namespace testwork
 		public MainWindow()
 		{
 			InitializeComponent();
+
 			//測試時間
 			TestTimer = new System.Timers.Timer(1000);
 			TestTimer.Elapsed += new System.Timers.ElapsedEventHandler(TestTimer_Interval);
@@ -329,7 +330,7 @@ namespace testwork
 
 		private void Show_Information_Box(string text)
 		{
-			 Dispatcher.Invoke(new Action(() =>
+			Dispatcher.Invoke(new Action(() =>
 			{
 				if (txtInformationBox.Text == "")
 					txtInformationBox.Text = text;
@@ -551,15 +552,16 @@ namespace testwork
 
 		private void lblTestTime_MouseUp(object sender, System.Windows.Input.MouseButtonEventArgs e)
 		{
-			/*
+            /*
 			return;
+			
 			if (Config.bCan_Run_Flag == false)
 			{
 				MessageBox.Show("請排除異常並重新啟動程式！！");
 				return;
 			}
 			*/
-			Clean_UI();
+            Clean_UI();
 
 			if (Config.Step_ID.Equals("MOTOR_IQC") || Config.Step_ID.Equals("RD_S2"))
 			{
@@ -570,7 +572,7 @@ namespace testwork
 				txtSerialNumber.Text = "PR030000000001";
 			}
 
-			txtTestNumber.Text = "giant_test_drive";
+			txtTestNumber.Text = "dji_test_drive";
 			txtGearBoxSerialNumber.Text = "GRDJ0000000001";
 			txtOperator.Text = "20230019";
 

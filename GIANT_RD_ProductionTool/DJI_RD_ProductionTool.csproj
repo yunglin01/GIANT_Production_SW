@@ -29,14 +29,14 @@
     <PackageReference Include="Dapper" Version="2.1.15" />
     <PackageReference Include="Microsoft.Data.SqlClient" Version="5.1.1" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
-    <PackageReference Include="System.Drawing.Common" Version="10.0.3" />
+    <PackageReference Include="System.Drawing.Common" Version="10.0.5" />
     <PackageReference Include="System.IO.Ports" Version="5.0.1" />
     <PackageReference Include="System.Management" Version="5.0.0" />
   </ItemGroup>
 
   <ItemGroup>
     <Reference Include="Kvaser.CanLib">
-      <HintPath>..\..\EASI\EASI_RD_ProductionTool\bin\x64\Debug\netcoreapp3.1\Kvaser.CanLib.dll</HintPath>
+      <HintPath>C:\Program Files (x86)\Kvaser\Canlib\dotnet\x64\netstandard2.0\Kvaser.CanLib.dll</HintPath>
     </Reference>
     <Reference Include="NationalInstruments.Common">
       <HintPath>..\..\常用到組件\EASI\NationalInstruments.Common.dll</HintPath>
