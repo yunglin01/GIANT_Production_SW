@@ -4,8 +4,9 @@
     <OutputType>WinExe</OutputType>
     <TargetFramework>netcoreapp3.1</TargetFramework>
     <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
     <Platforms>AnyCPU;x64</Platforms>
-    <AssemblyName>DJI_RD_ProductionTool</AssemblyName>
+    <AssemblyName>GIANT_RD_ProductionTool</AssemblyName>
     <ApplicationIcon>Image\TRP_DJI.ico</ApplicationIcon>
     <StartupObject></StartupObject>
     <Win32Resource />

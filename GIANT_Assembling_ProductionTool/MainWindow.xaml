@@ -1,0 +1,70 @@
+﻿<Window x:Class="testwork.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:testwork"
+        mc:Ignorable="d"
+        Title="GIANT_Assembling_ProductionTool - (T00.04.02)"
+        Height="400"
+        Width="500">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="92*"/>
+            <ColumnDefinition Width="33*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition />
+            <RowDefinition />
+            <RowDefinition />
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Grid.ColumnSpan="2">
+            <TextBox x:Name="infromion_BOX"
+                     FontFamily="Arial"
+                     Margin="5,5,5,5"
+                     TextWrapping="Wrap"
+                     VerticalScrollBarVisibility="Auto"
+                     ScrollViewer.CanContentScroll="True" />
+        </Grid>
+
+        <Grid Grid.ColumnSpan="2" Margin="0,128,0,128" Grid.RowSpan="3">
+            <Label x:Name="Label_result"
+                   FontFamily="Arial"
+                   Content=""
+                   Margin="5,5,5,5"
+                   FontSize="24"
+                   Background="White"
+                   HorizontalContentAlignment="Center"
+                   VerticalContentAlignment="Center" />
+        </Grid>
+
+        <Grid Grid.Row="2" Grid.ColumnSpan="2">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+
+            <Button x:Name="BtnStep1"
+                    Content="  Step1&#x0a;飾蓋螺絲"
+                    Grid.Column="0"
+                    Click="BtnStep1_Click"
+                    Margin="10,10,10,10" />
+
+            <Button x:Name="BtnStep2"
+                    Content="Step2&#x0a;四連桿"
+                    Grid.Column="1"
+                    Click="BtnStep2_Click"
+                    Margin="10,10,10,10"/>
+
+            <Button x:Name="BtnStep3"
+                    Content="  Step3&#x0a;扭簧測試"
+                    Grid.Column="2"
+                    Click="BtnStep3_Click"
+                    Margin="10,10,10,10"/>
+        </Grid>
+    </Grid>
+</Window>

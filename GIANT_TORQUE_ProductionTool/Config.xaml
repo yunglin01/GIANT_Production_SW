@@ -1,0 +1,244 @@
+﻿<Window x:Class="testwork.Config"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:testwork"
+        mc:Ignorable="d"
+        Title="Config"
+        Height="400"
+        Width="300">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="1.5*" />
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0">
+            <Grid.RowDefinitions>
+                <RowDefinition />
+                <RowDefinition />
+            </Grid.RowDefinitions>
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition  Width="4*" />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+
+            <Label Content="掃描器Com Port："
+                   HorizontalAlignment="Left"
+                   VerticalAlignment="Top" />
+
+            <TextBox x:Name="textBox_Barcode_scanner_comport"
+                     HorizontalAlignment="Left"
+                     VerticalAlignment="Top"
+                     Margin="5,0,0,0"
+                     TextWrapping="Wrap"
+                     Width="120"
+                     Grid.Row="1" />
+
+            <Button x:Name="But_OK"
+                    Content="套用"
+                    Margin="2,2,5,2"
+                    Click="But_OK_Click"
+                    Grid.Row="0"
+                    Grid.Column="1" />
+
+            <Button x:Name="But_Cancel"
+                    Content="取消"
+                    Margin="2,2,5,2"
+                    Click="But_Cancel_Click"
+                    Grid.Row="1"
+                    Grid.Column="1" />
+        </Grid>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+
+            <Grid.RowDefinitions>
+                <RowDefinition />
+                <RowDefinition />
+            </Grid.RowDefinitions>
+
+            <Label Content="電源供應器電壓(V)："
+                   HorizontalAlignment="Left"
+                   VerticalAlignment="Center" />
+
+            <TextBox x:Name="textBox_PowerSupply_Voltage"
+                     HorizontalAlignment="Left"
+                     VerticalAlignment="Top"
+                     Margin="5,0,0,0"
+                     TextWrapping="Wrap"
+                     Width="120"
+                     Grid.Row="1"
+                     Grid.Column="0" />
+
+            <Label Content="電源供應器電流(A)："
+                   HorizontalAlignment="Left"
+                   VerticalAlignment="Top"
+                   Grid.Column="1" />
+
+            <TextBox x:Name="textBox_PowerSupply_Current"
+                     HorizontalAlignment="Left"
+                     VerticalAlignment="Top"
+                     Margin="5,0,0,0"
+                     TextWrapping="Wrap"
+                     Width="120"
+                     Grid.Row="1"
+                     Grid.Column="1" />
+        </Grid>
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+
+            <Grid.RowDefinitions>
+                <RowDefinition />
+                <RowDefinition />
+            </Grid.RowDefinitions>
+
+            <Label Content="操作員："
+                   HorizontalAlignment="Left"
+                   VerticalAlignment="Top" />
+
+            <TextBox x:Name="textBox_Operator"
+                     HorizontalAlignment="Left"
+                     VerticalAlignment="Top"
+                     Margin="5,0,0,0"
+                     TextWrapping="Wrap"
+                     Width="120"
+                     Grid.Row="1" />
+
+            <Label Content="允許測試："
+                   HorizontalAlignment="Left"
+                   VerticalAlignment="Top"
+                   Grid.Column="1" />
+
+            <TextBox x:Name="textBox_Allowtesting"
+                     HorizontalAlignment="Left"
+                     VerticalAlignment="Top"
+                     Margin="5,0,0,0"
+                     TextWrapping="Wrap"
+                     Width="120"
+                     Grid.Row="1"
+                     Grid.Column="1" />
+        </Grid>
+
+        <Grid Grid.Row="3">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+
+            <Grid.RowDefinitions>
+                <RowDefinition />
+                <RowDefinition />
+            </Grid.RowDefinitions>
+
+            <Label Content="扭力上限："
+                   HorizontalAlignment="Left"
+                   VerticalAlignment="Top" />
+
+            <TextBox x:Name="textBox_torque_limit"
+                     HorizontalAlignment="Left"
+                     VerticalAlignment="Top"
+                     Margin="5,0,0,0"
+                     TextWrapping="Wrap"
+                     Width="120"
+                     Grid.Row="1" />
+
+            <Label Content="扭力通過值："
+                   HorizontalAlignment="Left"
+                   VerticalAlignment="Top"
+                   Grid.Column="1" />
+
+            <TextBox x:Name="textBox_torque_threshold"
+                     HorizontalAlignment="Left"
+                     VerticalAlignment="Top"
+                     Margin="5,0,0,0"
+                     TextWrapping="Wrap"
+                     Width="120"
+                     Grid.Row="1"
+                     Grid.Column="1" />
+        </Grid>
+
+        <Grid Grid.Row="4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+
+            <Grid.RowDefinitions>
+                <RowDefinition />
+                <RowDefinition />
+            </Grid.RowDefinitions>
+
+            <Label Content="馬達轉動時間(ms)："
+                   HorizontalAlignment="Left"
+                   VerticalAlignment="Top" />
+
+            <TextBox x:Name="textBox_motor_period"
+                     HorizontalAlignment="Left"
+                     VerticalAlignment="Top"
+                     Margin="5,0,0,0"
+                     TextWrapping="Wrap"
+                     Width="120"
+                     Grid.Row="1" />
+
+            <Label Content="馬達輸出(%)："
+                   HorizontalAlignment="Left"
+                   VerticalAlignment="Top"
+                   Grid.Column="1" />
+
+            <TextBox x:Name="textBox_motor_duty"
+                     HorizontalAlignment="Left"
+                     VerticalAlignment="Top"
+                     Margin="5,0,0,0"
+                     TextWrapping="Wrap"
+                     Width="120"
+                     Grid.Row="1"
+                     Grid.Column="1" />
+
+        </Grid>
+
+        <Grid Grid.Row="5">
+            <Grid.RowDefinitions>
+                <RowDefinition />
+                <RowDefinition  Height="2*" />
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition  Width="4*" />
+                    <ColumnDefinition />
+                </Grid.ColumnDefinitions>
+
+                <Label Content="報告路徑："
+                       HorizontalAlignment="Left"
+                       VerticalAlignment="Top" />
+
+                <Button Content="瀏覽"
+                        Margin="2,2,5,2"
+                        Click="Button_Click"
+                        Grid.Column="1" />
+            </Grid>
+            <TextBox x:Name="textBox_report_path"
+                     VerticalAlignment="Center"
+                     Margin="5,0,5,0"
+                     TextWrapping="Wrap"
+                     Grid.Row="1"
+                     MinLines="2" />
+
+        </Grid>
+    </Grid>
+</Window>

@@ -1,14 +1,21 @@
-﻿#define DJI_type
+﻿#define GIANT_type
 
 #if Classified_type
 #undef Bosch_type
 #undef DJI_type
+#undef GIANT_type
 #elif Bosch_type
 #undef Classified_type
 #undef DJI_type
+#undef GIANT_type
 #elif DJI_type
 #undef Classified_type
 #undef Bosch_type
+#undef GIANT_type
+#elif GIANT_type
+#undef Bosch_type
+#undef DJI_type
+#undef Classified_type
 #endif
 
 using System;
@@ -89,9 +96,19 @@ class Barcode_Decode
 	private const string gb_product = "R";
 	private const string gb_type = "DJ";
 	private const string gb_version_H = "0";
+#elif GIANT_type
+    private const string motor_product = "0";
+    private const string motor_type = "03";
+
+    private const string pcb_product = "R";
+    private const string pcb_type = "04";
+
+    private const string gb_product = "R";
+    private const string gb_type = "GT";
+    private const string gb_version_H = "0";
 #endif
 
-	public bool qrcode_check_legal(string barcode_string)
+    public bool qrcode_check_legal(string barcode_string)
 	{
 		if (barcode_string.Length != 14) return false;
 		BarcodeModel temp = new BarcodeModel();
@@ -133,7 +150,7 @@ class Barcode_Decode
 						{
 							return false;
 						}
-#elif DJI_type
+#elif DJI_type||GIANT_type
 						if (temp.product.Equals(pcb_product))
 						{
 							b1 = temp.type.Equals(pcb_type) && b1;

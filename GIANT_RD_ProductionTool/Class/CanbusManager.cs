@@ -272,4 +272,28 @@ public class CanbusManager
 
 		return (status == Canlib.canStatus.canOK);
 	}
+
+    public bool canWrite_remote_frame(int id)
+    {
+        //Canlib.canStatus status = Canlib.canWrite(this.handle, id, msg, msg.Length, 0);
+        // canMSG_EXT
+        //canMSG_STD OR canFDMSG_FDF OR canFDMSG_BRS;
+        int can_MSG_flag = 0;
+    
+        if (id >= 0x7FF)
+        {
+            can_MSG_flag |= Canlib.canMSG_EXT;
+        }
+        can_MSG_flag |= Canlib.canMSG_RTR;
+		Debug.WriteLine("sendRemoteFrame : ID : 0x{0:X4}, flag : 0x{1:X}" , id, can_MSG_flag);
+
+		Canlib.canStatus status = Canlib.canWriteWait(handle, id, null, 0, can_MSG_flag, 100);
+
+        if (status != Canlib.canStatus.canOK)
+        {
+            eventHandler(CanbusEvent.BusError);
+        }
+
+        return (status == Canlib.canStatus.canOK);
+    }
 }

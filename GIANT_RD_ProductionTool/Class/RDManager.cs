@@ -16,7 +16,11 @@ public enum RDEvent
     OnDisconnection,
     CustomoutputInfoUpdated,
     BoschTest,
-    Read_IdentificationData
+    Read_IdentificationData,
+    battery_info,
+    Read_SN1,
+    Read_SN2,
+    Read_HW
 }
 
 public enum EncoderState
@@ -43,6 +47,7 @@ abstract class RD
 {
 
     public RDModel model = new RDModel();
+
 
     public abstract void OnConnection();
     public abstract void OnDisconnection();
@@ -93,6 +98,11 @@ public struct RDModel
 
     public int speed;
     public int encoderState;
+
+    public byte[] setsn;
+    public byte[] sethw;
+    public byte[] rspsn;
+    public byte[] rsphw;
     public string encoderStateStr
     {
         get
@@ -120,6 +130,12 @@ public struct RDModel
     public int customoutputTo;
     public int customoutputToGearIdx;
     public int customoutputFromToInterval;
+
+    public byte batt_info_batt_level;
+    public UInt16 batt_info_batt_raw;
+    public Int16 batt_info_batt_adj_gain;
+    public Int16 batt_info_batt_adj_offset;
+    public double batt_info_batt_vol;
 }
 
 

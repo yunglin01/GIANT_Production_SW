@@ -4,6 +4,7 @@ using System.Security.Cryptography;
 using System.Threading;
 using System.Timers;
 using System.Windows.Interop;
+using System.Windows.Media.Media3D;
 using static CanbusManager;
 
 
@@ -38,13 +39,15 @@ internal class ProtocolManager : RD
     public ushort est_shift_duration = 0;
 
     private byte[] auth_challenge_buff = new byte[16];
+    private byte receivedPacketMask = 0b000; // bit0=包0, bit1=包1, bit2=包2
+    private const byte ALL_PACKETS_RECEIVED = 0b111;
 
     // authChallengeTimer
 
     private System.Timers.Timer authChallengeTimer = null;
     private int authChallengeCount = 0;
     private const int MAX_AUTH_CHALLENGE = 6;
-    private const double AUTH_CHALLENGE_INTERVAL_MS = 500.0;
+    private const double AUTH_CHALLENGE_INTERVAL_MS = 1500.0;
     private bool authChallengeInProgress = false;          // 防止重複啟動
     private bool authChallengeFailedHandled = false;       // 確保失敗只處理一次
     private volatile bool _shouldStopConnectionThread = false;  // volatile 確保多執行緒可見
@@ -106,7 +109,10 @@ internal class ProtocolManager : RD
         model.gaps = new int[11];
         model.positions = new int[12];
         model.macAddr = "";
-
+        model.setsn = new byte[16];
+        model.sethw = new byte[3];
+        model.rspsn = new byte[16];
+        model.rsphw = new byte[3];
         est_shift_duration = 0;
 
         protuct_auth_requested = false;
@@ -307,6 +313,109 @@ internal class ProtocolManager : RD
     public void RequestProductionAuthChallenge()
     {
         canManager.canWrite((int)Generic_Protocol.ID.GIANT_GEN_CAN_TRP_CMD_REQ_ID, Generic_Protocol.TRP_REQ_PROD_AUTH_CHAP);
+    }
+    public bool GetBattInfo()
+    {
+        Debug.WriteLine("---------------GetBattInfo-----------------");
+        byte[] can_cmd = new byte[2];
+        can_cmd[0] = 0x17;   // Byte 0: Item idx
+        can_cmd[1] = 0x00;   // Byte 1: 0x00 = get RD batt info
+                             // Byte 2~7: unused (0x00)
+        return canManager.canWrite((int)Generic_Protocol.ID.GIANT_GEN_CAN_TRP_CMD_REQ_ID, can_cmd);
+    }
+
+    public void SetBattAdjust(Int16 gain, Int16 offset)
+    {
+        Debug.WriteLine("---------------SetBattAdjust-----------------");
+        byte[] can_cmd = new byte[6];
+
+        can_cmd[0] = 0x17;                        // Byte 0: Item idx
+        can_cmd[1] = 0x01;                        // Byte 1: 0x01 = set RD batt info
+        can_cmd[2] = (byte)((gain >> 8) & 0xFF);  // Byte 2: batt gain hi
+        can_cmd[3] = (byte)(gain & 0xFF);         // Byte 3: batt gain lo
+        can_cmd[4] = (byte)((offset >> 8) & 0xFF);// Byte 4: batt offset hi
+        can_cmd[5] = (byte)(offset & 0xFF);       // Byte 5: batt offset lo
+                                                  // Byte 6, Byte 7: unused (0x00)
+
+        canManager.canWrite((int)Generic_Protocol.ID.GIANT_GEN_CAN_TRP_CMD_REQ_ID, can_cmd);
+    }
+    public void Set_SN_HWver(string snhwStr)
+    {
+        Debug.WriteLine("---------------Set_SN_HWver-----------------");
+
+        if (snhwStr.Length != 22)
+        {
+            Debug.WriteLine("SN+HW string length error!");
+            return;
+        }
+
+        // SN: 直接轉 ASCII byte
+        for (int i = 0; i < 16; i++)
+        {
+            model.setsn[i] = (byte)snhwStr[i];
+        }
+
+        // HW: 十進位數值字串 → byte
+        model.sethw[0] = (byte)int.Parse(snhwStr.Substring(16, 2));  // month: "04" → 0x04
+        model.sethw[1] = (byte)int.Parse(snhwStr.Substring(18, 2));  // year:  "26" → 0x1A
+        model.sethw[2] = (byte)int.Parse(snhwStr.Substring(20, 2));  // sn:    "01" → 0x01
+
+        // === CAN_RD_SERIAL_NUM_SET message 0 (sn[0]~sn[5]) ===
+        byte[] sn_msg0 = new byte[8];
+        sn_msg0[0] = 0x81;   // Byte 0: Item idx
+        sn_msg0[1] = 0x00;   // Byte 1: message index 0
+        sn_msg0[2] = model.setsn[0];  // Byte 2: sn[0]  = 'S' (giant)
+        sn_msg0[3] = model.setsn[1];  // Byte 3: sn[1]  = 'T' (giant)
+        sn_msg0[4] = model.setsn[2];  // Byte 4: sn[2]  = 'A' (giant)
+        sn_msg0[5] = model.setsn[3];  // Byte 5: sn[3]  = 'A' (giant)
+        sn_msg0[6] = model.setsn[4];  // Byte 6: sn[4]  = version
+        sn_msg0[7] = model.setsn[5];  // Byte 7: sn[5]  = year_h
+        canManager.canWrite((int)Generic_Protocol.ID.GIANT_GEN_CAN_TRP_CMD_REQ_ID, sn_msg0);
+
+        // === CAN_RD_SERIAL_NUM_SET message 1 (sn[6]~sn[11]) ===
+        byte[] sn_msg1 = new byte[8];
+        sn_msg1[0] = 0x81;   // Byte 0: Item idx
+        sn_msg1[1] = 0x01;   // Byte 1: message index 1
+        sn_msg1[2] = model.setsn[6];  // Byte 2: sn[6]  = year_l
+        sn_msg1[3] = model.setsn[7];  // Byte 3: sn[7]  = month
+        sn_msg1[4] = model.setsn[8];  // Byte 4: sn[8]  = day_h
+        sn_msg1[5] = model.setsn[9];  // Byte 5: sn[9]  = day_l
+        sn_msg1[6] = model.setsn[10]; // Byte 6: sn[10] = sn digit 1
+        sn_msg1[7] = model.setsn[11]; // Byte 7: sn[11] = sn digit 2
+        canManager.canWrite((int)Generic_Protocol.ID.GIANT_GEN_CAN_TRP_CMD_REQ_ID, sn_msg1);
+
+        // === CAN_RD_SERIAL_NUM_SET message 2 (sn[12]~sn[17]) ===
+        byte[] sn_msg2 = new byte[8];
+        sn_msg2[0] = 0x81;   // Byte 0: Item idx
+        sn_msg2[1] = 0x02;   // Byte 1: message index 2
+        sn_msg2[2] = model.setsn[12]; // Byte 2: sn[12] = sn digit 3
+        sn_msg2[3] = model.setsn[13]; // Byte 3: sn[13] = sn digit 4
+        sn_msg2[4] = model.setsn[14]; // Byte 4: sn[14] = sn digit 5
+        sn_msg2[5] = model.setsn[15]; // Byte 5: sn[15] = sn digit 6
+        sn_msg2[6] = 0x00;   // Byte 6: sn[16] = 0x00 (unused)
+        sn_msg2[7] = 0x00;   // Byte 7: sn[17] = 0x00 (unused)
+        canManager.canWrite((int)Generic_Protocol.ID.GIANT_GEN_CAN_TRP_CMD_REQ_ID, sn_msg2);
+
+        // === CAN_RD_SERIAL_NUM_SET message 3 (sn[18]~sn[19] + hw[0]~hw[2]) ===
+        byte[] sn_msg3 = new byte[8];
+        sn_msg3[0] = 0x81;   // Byte 0: Item idx
+        sn_msg3[1] = 0x03;   // Byte 1: message index 3
+        sn_msg3[2] = 0x00;   // Byte 2: sn[18] = 0x00 (unused)
+        sn_msg3[3] = 0x00;   // Byte 3: sn[19] = 0x00 (unused)
+        sn_msg3[4] = model.sethw[0];  // Byte 4: hw[0]  = month (e.g. 0x04)
+        sn_msg3[5] = model.sethw[1];  // Byte 5: hw[1]  = year  (e.g. 0x1A)
+        sn_msg3[6] = model.sethw[2];  // Byte 6: hw[2]  = sn    (e.g. 0x01)
+        sn_msg3[7] = 0x00;   // Byte 7: hw[3]  = 0x00  (unused)
+        canManager.canWrite((int)Generic_Protocol.ID.GIANT_GEN_CAN_TRP_CMD_REQ_ID, sn_msg3);
+
+        Debug.WriteLine($"SN: {snhwStr.Substring(0, 16)} " +
+                        $"HW: month=0x{model.sethw[0]:X2} year=0x{model.sethw[1]:X2}({2000 + model.sethw[1]}) sn=0x{model.sethw[2]:X2}");
+    }
+    public void Get_SN()
+    {
+        Debug.WriteLine("---------------Get_SN-----------------");
+        canManager.canWrite_remote_frame((int)Generic_Protocol.ID.GIANT_GEN_CAN_RD_REQ_SN);
+        canManager.canWrite_remote_frame((int)Generic_Protocol.ID.GIANT_GEN_CAN_RD_REQ_HW);
     }
 
     public void ResponseProductionAuthResponse(byte[] Challenge)
@@ -523,14 +632,6 @@ internal class ProtocolManager : RD
                     }
                     break;
                 }
-            /*
-			case Generic_Protocol.ID.ADJ_RSP: // 0x799
-				{
-					Debug.WriteLine("ADJ_RSP");
-					model.gapTableNo = newData[1];
-					break;
-				}
-            */
             case Generic_Protocol.ID.GIANT_GEN_CAN_TRP_CMD_RSP_ID: //0x635
                 {
                     int trpRspType = newData[0];
@@ -543,18 +644,30 @@ internal class ProtocolManager : RD
                                 {
                                     if (dlc != 8) return;
                                     StopAuthChallengeTimer();
-                                    //Array.Fill<byte>(auth_challenge_buff, 0x00);
                                     Array.Copy(newData, 2, auth_challenge_buff, 0, 6);
+                                    receivedPacketMask |= 0b001;
                                 }
                                 else if (newData[1] == 1)
                                 {
                                     if (dlc != 8) return;
                                     Array.Copy(newData, 2, auth_challenge_buff, 6, 6);
+                                    receivedPacketMask |= 0b010;
                                 }
                                 else if (newData[1] == 2)
                                 {
                                     if (dlc != 6) return;
                                     Array.Copy(newData, 2, auth_challenge_buff, 12, 4);
+                                    receivedPacketMask |= 0b100;
+                                }
+                                else
+                                {
+                                    return;
+                                }
+
+                                // 三包都收到才送 response
+                                if (receivedPacketMask == ALL_PACKETS_RECEIVED)
+                                {
+                                    receivedPacketMask = 0; // reset，準備下次
                                     ResponseProductionAuthResponse(auth_challenge_buff);
                                 }
 
@@ -644,48 +757,70 @@ internal class ProtocolManager : RD
                                 onRD_Event(RDEvent.Read_IdentificationData);
                                 break;
                             }
+                        case Generic_Protocol.TRP_RSP_BATT_INFO:
+                            {
+                                model.batt_info_batt_level = newData[1];
 
+                                model.batt_info_batt_raw = (UInt16)((newData[2] << 8) | newData[3]);
+                                model.batt_info_batt_adj_gain = (Int16)((newData[4] << 8) | newData[5]);
+                                model.batt_info_batt_adj_offset = (Int16)((newData[6] << 8) | newData[7]);
+
+                                onRD_Event(RDEvent.battery_info);
+                            }
+                            break;
                         default:
                             break;
 
                     } // end of switch - case
                     break;
-                } // case Generic_Protocol.ID.TRP_RSP:
+                }
+            case Generic_Protocol.ID.GIANT_GEN_CAN_RD_RSP_SN_1: // Serial Number 1 (data address 0x3)
+                        // Byte 0~3: giant  ('S','T','A','A')
+                        // Byte 4:   version (ASCII '0'~'9' or 'A'~'Z')
+                        // Byte 5~6: year_h, year_l (ASCII "00"~"99")
+                        // Byte 7:   month  (ASCII '1'~'9','X','Y','Z')
+                model.rspsn[0] = newData[0];  // Byte 0: giant 'S' (0x53)
+                model.rspsn[1] = newData[1];  // Byte 1: giant 'T' (0x54)
+                model.rspsn[2] = newData[2];  // Byte 2: giant 'A' (0x41)
+                model.rspsn[3] = newData[3];  // Byte 3: giant 'A' (0x41)
+                model.rspsn[4] = newData[4];  // Byte 4: version
+                model.rspsn[5] = newData[5];  // Byte 5: year_h
+                model.rspsn[6] = newData[6];  // Byte 6: year_l
+                model.rspsn[7] = newData[7];  // Byte 7: month
+                Debug.WriteLine($"SN1(0x513): giant={(char)model.rspsn[0]}{(char)model.rspsn[1]}{(char)model.rspsn[2]}{(char)model.rspsn[3]} " +
+                                $"ver={(char)model.rspsn[4]} " +
+                                $"year={(char)model.rspsn[5]}{(char)model.rspsn[6]} " +
+                                $"month={(char)model.rspsn[7]}");
+                onRD_Event(RDEvent.Read_SN1);
+                break;
 
+            case Generic_Protocol.ID.GIANT_GEN_CAN_RD_RSP_SN_2: // Serial Number 2 (data address 0x4)
+                        // Byte 0~1: day_h, day_l (ASCII "00"~"99")
+                        // Byte 2~7: model.sn (ASCII "000001"~"999999", 6 bytes)
+                model.rspsn[8] = newData[0];  // Byte 0: day_h
+                model.rspsn[9] = newData[1];  // Byte 1: day_l
+                model.rspsn[10] = newData[2];  // Byte 2: model.sn digit 1
+                model.rspsn[11] = newData[3];  // Byte 3: model.sn digit 2
+                model.rspsn[12] = newData[4];  // Byte 4: model.sn digit 3
+                model.rspsn[13] = newData[5];  // Byte 5: model.sn digit 4
+                model.rspsn[14] = newData[6];  // Byte 6: model.sn digit 5
+                model.rspsn[15] = newData[7];  // Byte 7: model.sn digit 6
+                Debug.WriteLine($"SN2(0x514): day={(char)model.rspsn[8]}{(char)model.rspsn[9]} " +
+                                $"model.sn={(char)model.rspsn[10]}{(char)model.rspsn[11]}{(char)model.rspsn[12]}" +
+                                   $"{(char)model.rspsn[13]}{(char)model.rspsn[14]}{(char)model.rspsn[15]}");
+                onRD_Event(RDEvent.Read_SN2);
 
-
-            /* case Generic_Protocol.ID.TRP_TEST:
-				 {
-					 int testRspType = newData[0];
-					 switch (testRspType)
-					 {
-						 case Generic_Protocol.TEST_RSP_GAPS:
-							 {
-								 int gapIdx = newData[1] - 1;
-								 int gap = (newData[2] << 8) + newData[3];
-								 model.gaps[gapIdx] = gap;
-
-								 //eventHandler(RDEvent.GapTableUpdated);
-								 break;
-							 }
-
-						 case Generic_Protocol.TEST_RSP_POSITIONS:
-							 {
-								 int posIdx = newData[1] - 1;
-								 int position = (newData[2] << 8) + newData[3];
-
-								 model.positions[posIdx] = position;
-								 model.isPosChanged = false;
-
-								 //eventHandler(RDEvent.GapTableUpdated);
-								 break;
-							 }
-
-						 default: break;
-					 }
-					 break;
-				 }*/
-
+                break;
+            case Generic_Protocol.ID.GIANT_GEN_CAN_RD_RSP_HW: // Hardware Version (data address 0x1)
+                                                              // Byte 0: month (0x01~0x0C: January~December)
+                                                              // Byte 1: year  (0x00~0x31: 2000~2049, offset from 2000)
+                                                              // Byte 2: sn    (0x00~0xFF: 0~255)
+                model.rsphw[0] = newData[0];  // Byte 0: month (0x04 = April)
+                model.rsphw[1] = newData[1];  // Byte 1: year  (0x1A = 26 → 2026)
+                model.rsphw[2] = newData[2];  // Byte 2: sn    (0x01)
+                Debug.WriteLine($"HW(0x511): month={model.rsphw[0]} year={2000 + model.rsphw[1]} sn={model.rsphw[2]}");
+                onRD_Event(RDEvent.Read_HW);
+                break;
             default:
                 {
                     break;

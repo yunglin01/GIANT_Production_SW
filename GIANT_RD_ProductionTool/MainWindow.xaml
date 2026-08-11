@@ -4,7 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d"
-        Title="DJI_RD產測程式"
+        Title="GIANT_RD產測程式"
         Height="650"
         Width="600"
         Closing="Window_Closing"

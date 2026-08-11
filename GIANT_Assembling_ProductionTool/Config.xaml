@@ -1,0 +1,185 @@
+﻿<Window x:Class="testwork.Config"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:testwork"
+        mc:Ignorable="d"
+        Title="Config"
+        Height="350"
+        Width="300">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition />
+            <RowDefinition />
+            <RowDefinition />
+            <RowDefinition />
+            <RowDefinition />
+            <RowDefinition />
+            <RowDefinition />
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0">
+            <Grid.RowDefinitions>
+                <RowDefinition />
+                <RowDefinition />
+            </Grid.RowDefinitions>
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition  Width="4*" />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+
+            <Label Content="電源供應器電壓(V)："
+                   HorizontalAlignment="Left"
+                   VerticalAlignment="Center" />
+
+            <TextBox x:Name="textBox_PowerSupply_Voltage"
+                     HorizontalAlignment="Left"
+                     VerticalAlignment="Top"
+                     Margin="5,0,0,0"
+                     TextWrapping="Wrap"
+                     Width="120"
+                     Grid.Row="1"
+                     Grid.Column="0" />
+
+            <Button x:Name="btnOK"
+                    Content="套用"
+                    Margin="2,2,5,2"
+                    Click="btnOK_Click"
+                    Grid.Row="0"
+                    Grid.Column="1" />
+
+            <Button x:Name="btnCancel"
+                    Content="取消"
+                    Margin="2,2,5,2"
+                    Click="btnCancel_Click"
+                    Grid.Row="1"
+                    Grid.Column="1" />
+        </Grid>
+
+        <Grid Grid.Row="1">
+            <Grid.RowDefinitions>
+                <RowDefinition />
+                <RowDefinition />
+            </Grid.RowDefinitions>
+
+            <Label Content="電源供應器電流(A)："
+                   HorizontalAlignment="Left"
+                   VerticalAlignment="Top" />
+
+            <TextBox x:Name="textBox_PowerSupply_Current"
+                     HorizontalAlignment="Left"
+                     VerticalAlignment="Top"
+                     Margin="5,0,0,0"
+                     TextWrapping="Wrap"
+                     Width="120"
+                     Grid.Row="1" />
+
+        </Grid>
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition Width="2*"/>
+            </Grid.ColumnDefinitions>
+
+            <Label Content="高度規Com Port："
+                   HorizontalAlignment="Left"
+                   VerticalAlignment="Center" />
+
+            <TextBox x:Name="textBox_HeightGage_comport"
+                     HorizontalAlignment="Left"
+                     VerticalAlignment="Center"
+                     Margin="5,0,0,0"
+                     TextWrapping="Wrap"
+                     Width="120"
+                     Grid.Column="1" />
+
+        </Grid>
+
+        <Grid Grid.Row="3">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition Width="2*"/>
+            </Grid.ColumnDefinitions>
+
+            <Label Content="STEP1目標值："
+                   HorizontalAlignment="Left"
+                   VerticalAlignment="Center" />
+
+            <TextBox x:Name="textBox_Step1_HeightGage_Target"
+                     HorizontalAlignment="Left"
+                     VerticalAlignment="Center"
+                     Margin="5,0,0,0"
+                     TextWrapping="Wrap"
+                     Width="120"
+                     Grid.Column="1" />
+
+        </Grid>
+
+        <Grid Grid.Row="4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition Width="2*"  />
+            </Grid.ColumnDefinitions>
+
+            <Label Content="STEP2目標值："
+                   HorizontalAlignment="Left"
+                   VerticalAlignment="Center" />
+
+            <TextBox x:Name="textBox_Step2_HeightGage_Target"
+                     HorizontalAlignment="Left"
+                     VerticalAlignment="Center"
+                     Margin="5,0,0,0"
+                     TextWrapping="Wrap"
+                     Width="120"
+                     Grid.Column="1" />
+
+        </Grid>
+
+        <Grid Grid.Row="5">
+            <Grid Grid.Row="0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition />
+                    <ColumnDefinition Width="2*"/>
+                </Grid.ColumnDefinitions>
+
+                <Label Content="STEP3目標值："
+                       HorizontalAlignment="Left"
+                       VerticalAlignment="Center" />
+
+                <TextBox x:Name="textBox_Step3_HeightGage_Target"
+                     HorizontalAlignment="Left"
+                     VerticalAlignment="Center"
+                     Margin="5,0,0,0"
+                     TextWrapping="Wrap"
+                     Width="120"
+                     Grid.Column="1" />
+            </Grid>
+        </Grid>
+
+        <Grid Grid.Row="6">
+            <Grid Grid.Row="0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition />
+                    <ColumnDefinition Width="2*"/>
+                </Grid.ColumnDefinitions>
+
+                <Label Content="誤差值正負："
+                       HorizontalAlignment="Left"
+                       VerticalAlignment="Center" />
+
+                <TextBox x:Name="textBox_HeightGage_Tolerance"
+                     HorizontalAlignment="Left"
+                     VerticalAlignment="Center"
+                     Margin="5,0,0,0"
+                     TextWrapping="Wrap"
+                     Width="120"
+                     Grid.Column="1" />
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>

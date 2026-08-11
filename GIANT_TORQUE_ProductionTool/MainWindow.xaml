@@ -1,0 +1,84 @@
+﻿<Window x:Class="testwork.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:testwork"
+        mc:Ignorable="d"
+        Height="400"
+        Width="450"
+        Closing="Window_Closing">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition />
+            <RowDefinition />
+            <RowDefinition />
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*"  />
+            </Grid.ColumnDefinitions>
+
+            <Grid.Resources>
+                <Style TargetType="Button">
+                    <Setter Property="FontSize"
+                            Value="16"></Setter>
+                    <Setter Property="VerticalAlignment"
+                            Value="Center"></Setter>
+                    <Setter Property="HorizontalAlignment"
+                            Value="Center"></Setter>
+                    <Setter Property="FontFamily"
+                            Value="Arial"></Setter>
+                    <Setter Property="Width"
+                            Value="120"></Setter>
+                    <Setter Property="Height"
+                            Value="50"></Setter>
+                </Style>
+            </Grid.Resources>
+
+            <TextBox x:Name="EncoderWarning_BOX"
+         FontFamily="Arial"
+         Margin="5,5,5,5"
+         TextWrapping="Wrap"
+         IsReadOnly="True"
+         VerticalScrollBarVisibility="Auto"
+         ScrollViewer.CanContentScroll="True"
+         HorizontalAlignment="Stretch"  
+         VerticalAlignment="Stretch"    
+         Foreground="White"  
+         Background="DarkRed"           
+         Grid.Column="0"
+         Visibility="Collapsed" />
+            
+            <Button x:Name="BtnConfig"
+                    Content="Config"
+                    Grid.Column="1"
+                    Click="Config" />
+
+        </Grid>
+
+        <Grid Grid.Row="1">
+            <TextBox x:Name="infromion_BOX"
+                     FontFamily="Arial"
+                     Margin="5,5,5,5"
+                     TextWrapping="Wrap"
+                     IsReadOnly="True"
+                     VerticalScrollBarVisibility="Auto"
+                     ScrollViewer.CanContentScroll="True" />
+        </Grid>
+
+        <Grid Grid.Row="2">
+            <Label x:Name="Label_result"
+                   FontFamily="Arial"
+                   Content=""
+                   Margin="5,5,5,5"
+                   FontSize="24"
+                   Background="White"
+                   HorizontalContentAlignment="Center"
+                   VerticalContentAlignment="Center" />
+        </Grid>
+    </Grid>
+</Window>

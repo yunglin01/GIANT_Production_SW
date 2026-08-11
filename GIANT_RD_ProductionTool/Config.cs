@@ -309,7 +309,7 @@ namespace testwork
                     {
                         sw.WriteLine(DB_IP_SERVER + "," + "192.168.191.168");
                         sw.WriteLine(DB_NAME + "," + TEST_DB);
-                        sw.WriteLine(TESTPROG_NO + ",P_RDJ00");
+                        sw.WriteLine(TESTPROG_NO + ",P_RGT00");
                         sw.WriteLine(LINE_ID + ",01");
                         sw.WriteLine(STEP_ID + ",RD_S1");
                         sw.WriteLine(FW_PATH + "," + "D:\\report\\");

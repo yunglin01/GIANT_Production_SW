@@ -534,7 +534,7 @@ namespace testwork
                         onShow_StatusBar("Init - " + SerialNumber);
                         if (test_step_init())
                         {
-                            Test_Step = test_step.Read_Info_0;
+                            Test_Step = test_step.Program;
                             Test_Mode_Run();
                         }
 
@@ -544,8 +544,8 @@ namespace testwork
                     {
                         Debug.WriteLine("Read_Info_0");
                         onShow_StatusBar("Read_Info_0");
-                        onShow_UI_Result(test_status.Testing);
-                        oProtocolManager.DoConnect(CAN_TYPE.CAN_20_500K);
+                        //onShow_UI_Result(test_status.Testing);
+                        //oProtocolManager.DoConnect(CAN_TYPE.CAN_20_500K);
                         break;
                     }
                 case test_step.Program:
@@ -563,11 +563,11 @@ namespace testwork
                             //return;
                         }
 
-                        Debug.WriteLine("last_version:{0}FW_Version:{1}", last_version, oProtocolManager.model.FWVersion);
-                        onShow_StatusBar("last_version:" + last_version + "FW_Version:" + oProtocolManager.model.FWVersion);
+                        //Debug.WriteLine("last_version:{0}FW_Version:{1}", last_version, oProtocolManager.model.FWVersion);
+                        //onShow_StatusBar("last_version:" + last_version + "FW_Version:" + oProtocolManager.model.FWVersion);
 
-                        if (last_version > oProtocolManager.model.FWVersion)
-                        {
+                        //if (last_version > oProtocolManager.model.FWVersion)
+                        //{
                             Debug.WriteLine("Program new fw");
                             onShow_StatusBar("Program new fw");
                             onShow_UI_Result(test_status.Programing);
@@ -582,12 +582,12 @@ namespace testwork
                                 Test_Mode_Run();
                                 // return;
                             }
-                        }
-                        else
-                        {
-                            Test_Step = test_step.Write_Test_Parameter;
-                            Test_Mode_Run();
-                        }
+                        //}
+                        //else
+                        //{
+                        //    Test_Step = test_step.Write_Test_Parameter;
+                        //    Test_Mode_Run();
+                        //}
 
                         break;
                     }
@@ -1211,13 +1211,13 @@ namespace testwork
             // 高位到低位逐段比
             if (cur[0] != last[0]) return cur[0] > last[0];
             if (cur[1] != last[1]) return cur[1] > last[1];
-            if (cur[2] != last[2]) return cur[2] > last[2];
-            return cur[3] > last[3];
+            
+            return cur[2] > last[2];
         }
 
         private string get_last_fw_path(string FW_FOLDER_PATH)
         {
-            var files = Directory.GetFiles(FW_FOLDER_PATH);
+            var files = Directory.GetFiles(FW_FOLDER_PATH , "*.hex");
             byte[] last_ver_bytes = new byte[3];
 
             string version_str;

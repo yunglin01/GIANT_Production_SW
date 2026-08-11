@@ -70,7 +70,7 @@ class SQLControl
                     sqlstr_list_server.Add(str_tmp);
                 }
 
-
+                
                 if (DBConnState_Server == DBConnState.Connected)
                 {
                     oDB_Server.ExecuteSQL(sqlstr_list_server);
@@ -170,5 +170,52 @@ class SQLControl
 
         return dt;
     }
+    public static string GetNextSequence(string prodID)
+    {
+        string nextSeq = "";
+        bool bExecuteSuccess_Server = false;
+        try
+        {
+            try
+            {
+                if (DBConnState_Server == DBConnState.Connected)
+                {
+                    string sqlstr = "";
+                    sqlstr += " DECLARE @Seq CHAR(6);";
+                    sqlstr += " EXEC dbo.usp_GetNextSequence";
+                    sqlstr += "     @ProdID = '" + prodID + "',";
+                    sqlstr += "     @NextSeq = @Seq OUTPUT;";
+                    sqlstr += " SELECT @Seq AS NextSeq;";
 
+                    Debug.WriteLine("GetNextSequence sqlstr: " + sqlstr);
+
+                    DataTable dt = oDB_Server.QuerySQL(sqlstr);
+                    if (dt != null && dt.Rows.Count > 0)
+                    {
+                        nextSeq = dt.Rows[0]["NextSeq"].ToString();
+                        bExecuteSuccess_Server = true;
+                    }
+                    else
+                    {
+                        Debug.WriteLine("GetNextSequence: dt null or empty");
+                    }
+                }
+                else
+                {
+                    Debug.WriteLine("GetNextSequence: DBConnState_Server = " + DBConnState_Server);
+                }
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine("GetNextSequence inner ex: " + ex.Message);
+            }
+            if (!bExecuteSuccess_Server)
+                throw new Exception("取號失敗，請確認 " + Config.DB_Name + " DB 連線");
+            return nextSeq;
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+    }
 }

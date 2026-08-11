@@ -223,7 +223,7 @@ namespace testwork
 
 			Dispatcher.Invoke(new Action(() =>
 			{
-				this.Title = "DJI_RD產測程式";
+				this.Title = "GIANT_RD產測程式";
 			}));
 
 			if ((sProgName.ToUpper() != Config.TestProg_exe.ToUpper()) ||
@@ -243,7 +243,7 @@ namespace testwork
 
 			Dispatcher.Invoke(new Action(() =>
 			{
-				this.Title = "DJI_RD產測程式 - (" + Config.TestProg_ver + ")";
+				this.Title = "GIANT_RD產測程式 - (" + Config.TestProg_ver + ")";
 				this.Title += " - " + (SQLControl.DBConnState_Server == DBConnState.Connected ? "Sever端測試" : "本機端測試") + "(" + Config.DB_Name + ")";
 			}));
 
@@ -569,7 +569,7 @@ namespace testwork
 			}
 			else
 			{
-				txtSerialNumber.Text = "PR030000000001";
+				txtSerialNumber.Text = "PR03000000173D";
 			}
 
 			txtTestNumber.Text = "dji_test_drive";

@@ -26,7 +26,12 @@ namespace testwork
 		Move_To_Index_Max, //最小盤11
 		Move_Up,           //往最大盤1移動
 		Move_Down,
-		Output_Report,
+		Set_SN_HWver,
+        waitConnect1,
+        Read_Info_2,
+        //waitConnect2,
+        Check_SN_HWver,
+        Output_Report,
 		NULL
 	}
 
@@ -45,16 +50,17 @@ namespace testwork
 		Stopwatch stopwatch = new Stopwatch();
 		private static System.Timers.Timer TimerOut;
 		private static System.Timers.Timer TimerRspFail; //有下RD指令,但在2's沒有回應結果,表示CAN有問題
+        System.Timers.Timer TimerReset;
 
-		test_mode_S5 Test_Mode;
+        test_mode_S5 Test_Mode;
 		test_step_S5 Test_Step;
 
 		bool no_error = false;
 		string fail_msg = "";
 
 		const string S5_report_title = "Date,Operator,Serial Number,Speed,FW Version,Time span,State";
-		const string S5_report_title_db = "Speed,FW Version";
-		const int dji_max_speed = 11;
+		const string S5_report_title_db = "Speed,FW Version,SN,HW Version, strSN";
+		const int dji_max_speed = 10;
 
 		string Shift_Current_title;
 		decimal[,] Shift_Current;
@@ -63,8 +69,15 @@ namespace testwork
 		bool is_read_Status = false;
 		bool is_read_MacAdde = false;
 		bool is_read_IdentificationData = false;
+        bool is_read_SN1 = false;
+        bool is_read_SN2 = false;
+        bool is_read_HW = false;
+		string SN;
+		string HW_version;
+		string _snhwStr;
 
-		int RD_GearIndex = 0;
+
+        int RD_GearIndex = 0;
 
 		decimal Init_current;
 
@@ -80,7 +93,11 @@ namespace testwork
 			TimerRspFail.AutoReset = false; //不會重覆LOOP觸發事件
 			TimerRspFail.Enabled = false;   //2's結束作觸發事件
 			TimerRspFail.Elapsed += new System.Timers.ElapsedEventHandler(TimerRspFail_Interval);
-		}
+
+            TimerReset = new System.Timers.Timer(2000);
+            TimerReset.AutoReset = false;
+            TimerReset.Elapsed += new System.Timers.ElapsedEventHandler(TimerHandler_waitReconnect);
+        }
 
 		private void TimerOut_Interval(Object sender, System.Timers.ElapsedEventArgs e)
 		{
@@ -107,16 +124,25 @@ namespace testwork
 				Test_Mode_Run();
 			}
 		}
+        private void TimerHandler_waitReconnect(Object sender, System.Timers.ElapsedEventArgs e)
+        {
+            Debug.WriteLine("TimerHandler_waitReconnect");
+           
+                Test_Step ++;
+                Test_Mode_Run();
+            
+        }
 
-
-		public override void New_Default_Config()
+        public override void New_Default_Config()
 		{
 			if (Config.dtRecipe.Rows.Count == 0)
 			{
 				Config.dtRecipe.Rows.Add("001", "VOLTAGE", "12");
 				Config.dtRecipe.Rows.Add("002", "CURRENT", "3");
+                Config.dtRecipe.Rows.Add("003", "TYPE", "0");
+                Config.dtRecipe.Rows.Add("004", "HWver", "062600");
 
-				Config.Save_Config();
+                Config.Save_Config();
 			}
 		}
 		private bool Check_Device()
@@ -270,19 +296,12 @@ namespace testwork
 						}
 
 						Shift_Current_title += index.ToString() + "up to" + RD_GearIndex.ToString() + ",";
-						oMeter_6510.Meter_6510_get_abort_scan();
-						//	Thread.Sleep(500);
-
-						//}
-						//if (oProtocolManager.model.gearIdx <= 1) //回到最大盤1,表示可循環回最小盤
-						//    Test_Step = test_step_S5.Move_Down; //往最小盤12
-						//Test_Mode_Run();
+						oMeter_6510.Meter_6510_get_abort_scan();						
 						break;
 					}
 				case test_step_S5.Move_Down: //往小盤(12)
 					{
-						//   for (int j = 1; j < oProtocolManager.model.speed; j++)
-						//	{
+						
 						Debug.WriteLine("Move_Down (Move = " + (oProtocolManager.model.gearIdx + 1).ToString() + ")");
 						onShow_StatusBar("Move_Down (Move = " + (oProtocolManager.model.gearIdx + 1).ToString() + ")");
 
@@ -309,15 +328,58 @@ namespace testwork
 
 						Shift_Current_title += index.ToString() + "down to" + RD_GearIndex.ToString() + ",";
 						oMeter_6510.Meter_6510_get_abort_scan();
-						//	Thread.Sleep(500);
-
-						//	}
-						//if (oProtocolManager.model.gearIdx >= 12) //回到最小盤12,表示已作完測試
-						//    Test_Step = test_step_S5.Output_Report;
-						//Test_Mode_Run();
+						
 						break;
 					}
-				case test_step_S5.Output_Report:
+                case test_step_S5.Set_SN_HWver:
+                    {
+                        Debug.WriteLine("Set_SN_HWver");
+                        onShow_StatusBar("Set_SN_HWver");
+						string prodid = Config.TestProg_NO.Substring(2);
+                        string sn = SQLControl.GetNextSequence(prodid);
+						string hw = Config.dtRecipe.Rows[2]["PARAM_VALUE"].ToString();
+                        DateTime now = DateTime.Now;
+                        string today = $"{now:yy}{MonthToAscii(now.Month)}{now:dd}";
+                        string snhwStr = "STAAA" + today + sn + hw;
+                        _snhwStr = snhwStr;
+                        oProtocolManager.Set_SN_HWver(snhwStr);
+                        oProtocolManager.OnDisconnection();
+						Thread.Sleep(100);
+                        TimerReset.Start();
+                        Test_Step = test_step_S5.waitConnect1; 
+                        Test_Mode_Run();
+                        break;
+                    }
+                case test_step_S5.waitConnect1:
+                    {
+                        Debug.WriteLine("waitConnect1");
+                        onShow_StatusBar("waitConnect1");
+                        TimerReset.Start();
+                        break;
+                    }
+                case test_step_S5.Read_Info_2:
+                    {
+                        Debug.WriteLine("Read_Info_2");
+                        onShow_StatusBar("Read_Info_2");
+
+                        oProtocolManager.DoConnect(CAN_TYPE.CAN_20_500K);
+                        break;
+                    }
+      //          case test_step_S5.waitConnect2:
+      //              {
+      //                  Debug.WriteLine("waitConnect2");
+      //                  onShow_StatusBar("waitConnect2");
+						//TimerReset.Start();
+      //                  break;
+      //              }
+                case test_step_S5.Check_SN_HWver:
+                    {
+                        Debug.WriteLine("Check_SN_HWver");
+                        onShow_StatusBar("Check_SN_HWver");
+						oProtocolManager.Get_SN();
+                        break;
+                    }
+                case test_step_S5.Output_Report:
 					{
 						Thread.Sleep(500);
 						TimeSpan timeSpan = new TimeSpan();
@@ -326,10 +388,11 @@ namespace testwork
 
 						timeSpan = stopwatch.Elapsed;
 						Test_End();
-
-						string result;
+                        SN = _snhwStr.Substring(10, 6);         // SN: "000001" (sn digit 1~6)
+                        HW_version = _snhwStr.Substring(16, 6); // HW: "042601"
+                        string result;
 						test_status result_ts;
-						if (no_error)
+						if (no_error&& Compare_SN_HWver())
 						{
 							result = "PASS";
 							result_ts = test_status.PASS;
@@ -421,8 +484,11 @@ namespace testwork
 							string[] aryResult = new string[aryTitle.Length];
 							aryResult[0] = oProtocolManager.model.speed.ToString();
 							aryResult[1] = oProtocolManager.model.FWVersion_string;
+                            aryResult[2] = SN;
+                            aryResult[3] = HW_version;
+                            aryResult[4] = _snhwStr;
 
-							for (int i = 1; i <= aryTitle.Length; i++)
+                            for (int i = 1; i <= aryTitle.Length; i++)
 							{
 								sqlstr = "";
 								sqlstr += "insert into device_result(runindex, param_seq, param_item, param_value)";
@@ -474,7 +540,66 @@ namespace testwork
 					}
 			}
 		}
-		private void Test_Mode_Run()
+        public bool Compare_SN_HWver()
+        {
+            Debug.WriteLine("---------------Compare_SN_HWver-----------------");
+
+            if (_snhwStr.Length != 22)
+            {
+                Debug.WriteLine("snhwStr length error!");
+                return false;
+            }
+
+            bool result = true;
+
+            // 比對 SN (snhwStr[0]~[15] vs rspsn[0]~rspsn[15])
+            for (int i = 0; i < 16; i++)
+            {
+                byte set = (byte)_snhwStr[i];
+                if (set != oProtocolManager.model.rspsn[i])
+                {
+                    Debug.WriteLine($"SN[{i}] mismatch: set=0x{set:X2}('{(char)set}') rsp=0x{oProtocolManager.model.rspsn[i]:X2}('{(char)oProtocolManager.model.rspsn[i]}')");
+                    result = false;
+                }
+            }
+
+            // 比對 HW (snhwStr[16~21] 數值 vs rsphw[0]~rsphw[2])
+            byte hw_month = (byte)int.Parse(_snhwStr.Substring(16, 2));  // month
+            byte hw_year = (byte)int.Parse(_snhwStr.Substring(18, 2));  // year
+            byte hw_sn = (byte)int.Parse(_snhwStr.Substring(20, 2));  // sn
+
+            if (hw_month != oProtocolManager.model.rsphw[0])
+            {
+                Debug.WriteLine($"HW month mismatch: set=0x{hw_month:X2} rsp=0x{oProtocolManager.model.rsphw[0]:X2}");
+                result = false;
+            }
+            if (hw_year != oProtocolManager.model.rsphw[1])
+            {
+                Debug.WriteLine($"HW year  mismatch: set=0x{hw_year:X2}({2000 + hw_year}) rsp=0x{oProtocolManager.model.rsphw[1]:X2}({2000 + oProtocolManager.model.rsphw[1]})");
+                result = false;
+            }
+            if (hw_sn != oProtocolManager.model.rsphw[2])
+            {
+                Debug.WriteLine($"HW sn    mismatch: set=0x{hw_sn:X2} rsp=0x{oProtocolManager.model.rsphw[2]:X2}");
+                result = false;
+            }
+
+            if (result)
+                Debug.WriteLine("Compare_SN_HWver: PASS");
+            else
+                Debug.WriteLine("Compare_SN_HWver: FAIL");
+
+            return result;
+        }
+        private char MonthToAscii(int month)
+        {
+            if (month >= 1 && month <= 9) return (char)('0' + month);
+            if (month == 10) return 'X';
+            if (month == 11) return 'Y';
+            if (month == 12) return 'Z';
+            return '0';
+        }
+        private void Test_Mode_Run()
 		{
 			switch (Test_Mode)
 			{
@@ -692,19 +817,26 @@ namespace testwork
 									Debug.WriteLine("Move_Down (Current = " + oProtocolManager.model.gearIdx.ToString() + ")");
 									onShow_StatusBar("Move_Down (Current = " + oProtocolManager.model.gearIdx.ToString() + ")");
 									if (oProtocolManager.model.gearIdx >= oProtocolManager.model.speed)
-										Test_Step = test_step_S5.Output_Report;
+										Test_Step = test_step_S5.Set_SN_HWver;
 
 									Test_Mode_Run();
 								}
 							}
 
 						}
-
-						break;
+						else if (Test_Step == test_step_S5.Read_Info_2 && is_read_Status == false)
+                        {
+                            Shift_Current = new decimal[(oProtocolManager.model.speed - 1) * 2, 700];
+                            is_read_Status = true;
+                            Debug.WriteLine("Read_Info (Current = " + oProtocolManager.model.gearIdx.ToString() + ")");
+                            onShow_StatusBar("Read_Info (Current = " + oProtocolManager.model.gearIdx.ToString() + ")");
+                            RD_GearIndex = oProtocolManager.model.gearIdx; //取得目前RD的GearIndex
+                        }		
+							break;
 					}
 				case RDEvent.MacAddr:
 					{
-						if (Test_Step == test_step_S5.Read_Info)
+						if (Test_Step == test_step_S5.Read_Info|| Test_Step == test_step_S5.Read_Info_2)
 						{
 							is_read_MacAdde = true;
 						}
@@ -727,14 +859,38 @@ namespace testwork
 					}
 				case RDEvent.Read_IdentificationData:
 					{
-						if (Test_Step == test_step_S5.Read_Info)
+						if (Test_Step == test_step_S5.Read_Info|| Test_Step == test_step_S5.Read_Info_2)
 						{
 							is_read_IdentificationData = true;
 						}
 						break;
 					}
-			}
-			if (Test_Step == test_step_S5.Read_Info)
+                case RDEvent.Read_SN1:
+					{
+                        if (Test_Step == test_step_S5.Check_SN_HWver)
+                        {
+                            is_read_SN1 = true;
+                        }
+                        break;
+					}
+                case RDEvent.Read_SN2:
+                    {
+                        if (Test_Step == test_step_S5.Check_SN_HWver)
+                        {
+                            is_read_SN2 = true;
+                        }
+                        break;
+                    }
+                case RDEvent.Read_HW:
+                    {
+                        if (Test_Step == test_step_S5.Check_SN_HWver)
+                        {
+                            is_read_HW = true;
+                        }
+                        break;
+                    }
+            }
+			if (Test_Step == test_step_S5.Read_Info|| Test_Step == test_step_S5.Read_Info_2)
 			{
 				if (is_read_Status && is_read_MacAdde && is_read_IdentificationData)
 				{
@@ -746,7 +902,19 @@ namespace testwork
 				}
 
 			}
-		}
+
+            if (Test_Step == test_step_S5.Check_SN_HWver)
+            {
+				if(is_read_SN1 && is_read_SN2&& is_read_HW)
+				{
+                    is_read_SN1 = false;
+                    is_read_SN2 = false;
+					is_read_HW = false;
+                    Test_Step++;
+                    Test_Mode_Run();
+                }                 
+            }
+        }
 
 		private bool test_step_init()
 		{
