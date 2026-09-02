@@ -20,9 +20,9 @@ namespace testwork
 			InitializeComponent();
 
 #if ENABLE_MOTOR_REVERSE
-			this.Title = "GIANT_TORQUE_ProductionTool{Motor Reverse} - (T00.00.05)";
+			this.Title = "GIANT_TORQUE_ProductionTool{Motor Reverse} - (T00.00.06)";
 #else
-			this.Title = "GIANT_TORQUE_ProductionTool - (T00.00.05)";
+			this.Title = "GIANT_TORQUE_ProductionTool - (T00.00.06)";
 #endif
 
 			production_test.Test_Status_Handler += new Production_Test.Test_Status_Event_Handler(UI_result_update);

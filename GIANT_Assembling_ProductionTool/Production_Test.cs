@@ -186,7 +186,7 @@ namespace testwork
 				case step.Connect:
 					{
 						Debug.WriteLine("Connect");
-						protocolManager.DoConnect(CAN_TYPE.CAN_20_1M);
+						protocolManager.DoConnect(CAN_TYPE.CAN_20_500K);
 						break;
 					}
                 case step.Set_Speed:

@@ -346,7 +346,7 @@ namespace testwork
 				case test_step.Connect_RD:
 					{
 						Debug.WriteLine("Connect_RD");
-						protocolManager.DoConnect(CAN_TYPE.CAN_20_1M);
+						protocolManager.DoConnect(CAN_TYPE.CAN_20_500K);
 						break;
 					}
 				case test_step.Get_Encoder_Value_1:
