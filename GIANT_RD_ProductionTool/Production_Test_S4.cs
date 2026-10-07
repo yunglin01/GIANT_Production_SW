@@ -7,6 +7,7 @@ using System.IO;
 using System.Collections.Generic;
 using System.Data;
 using System.Runtime.Intrinsics.X86;
+using System.Drawing;
 
 namespace testwork
 {
@@ -74,7 +75,7 @@ namespace testwork
 
 		const double target = -0.64;
 		const double kp = 100;
-		const int idx5_encoderCalValue = 2047;
+		const int idx5_encoderCalValue = 2092;
 
 		bool is_read_Status = false;
 		bool is_read_MacAdde = false;
@@ -243,9 +244,9 @@ namespace testwork
 						}
 						Thread.Sleep(3000);
 						Test_Step = test_step_S4.Auto_Adj;
-                        Test_Mode_Run();
-                        AdjTimer.Start();
-                        break;
+						Test_Mode_Run();
+						AdjTimer.Start();
+						break;
 					}
 				case test_step_S4.Auto_Adj:
 					{
@@ -332,68 +333,68 @@ namespace testwork
 							Thread.Sleep(500);
 						}
 						Thread.Sleep(3000);
-						Test_Step = test_step_S4.Output_Report;
+						Test_Step = test_step_S4.Set_Batt_Max_Volt_And_Read_Batt_Info;
 						Test_Mode_Run();
 						break;
 					}
 
-                case test_step_S4.Set_Batt_Max_Volt_And_Read_Batt_Info:
-                    {
-                        Debug.WriteLine("flow - Set_Batt_Max_Volt_And_Read_Batt_Info");
-                        onShow_StatusBar("Set_Batt_Max_Volt_And_Read_Batt_Info");
-                        oPowerSupply.Power_supply_start_custom(batt_adj_max_volt.ToString(), GetParam_Value("CURRENT"));
-                        Thread.Sleep(2000);
-                        oProtocolManager.GetBattInfo();
-                        break;
-                    }
-                case test_step_S4.Set_Batt_Min_Volt_And_Read_Batt_Info:
-                    {
-                        Debug.WriteLine("flow - Set_Batt_Min_Volt_And_Read_Batt_Info");
-                        onShow_StatusBar("Set_Batt_Min_Volt_And_Read_Batt_Info");
-                        oPowerSupply.Power_supply_start_custom(batt_adj_min_volt.ToString(), GetParam_Value("CURRENT"));
-                        Thread.Sleep(2000);
-                        oProtocolManager.GetBattInfo();
-                        break;
-                    }
-                case test_step_S4.Set_Batt_Adjust:
-                    {
-                        Debug.WriteLine("flow - Set_Batt_Adjust");
-                        onShow_StatusBar("Set_Batt_Adjust");
+				case test_step_S4.Set_Batt_Max_Volt_And_Read_Batt_Info:
+					{
+						Debug.WriteLine("flow - Set_Batt_Max_Volt_And_Read_Batt_Info");
+						onShow_StatusBar("Set_Batt_Max_Volt_And_Read_Batt_Info");
+						oPowerSupply.Power_supply_start_custom(batt_adj_max_volt.ToString(), GetParam_Value("CURRENT"));
+						Thread.Sleep(2000);
+						oProtocolManager.GetBattInfo();
+						break;
+					}
+				case test_step_S4.Set_Batt_Min_Volt_And_Read_Batt_Info:
+					{
+						Debug.WriteLine("flow - Set_Batt_Min_Volt_And_Read_Batt_Info");
+						onShow_StatusBar("Set_Batt_Min_Volt_And_Read_Batt_Info");
+						oPowerSupply.Power_supply_start_custom(batt_adj_min_volt.ToString(), GetParam_Value("CURRENT"));
+						Thread.Sleep(2000);
+						oProtocolManager.GetBattInfo();
+						break;
+					}
+				case test_step_S4.Set_Batt_Adjust:
+					{
+						Debug.WriteLine("flow - Set_Batt_Adjust");
+						onShow_StatusBar("Set_Batt_Adjust");
 
-                        decimal gain_decimal = (decimal)(batt_adj_max_volt_adc_target - batt_adj_min_volt_adc_target) * 16384
-                            / (batt_info_max_volt.batt_info_batt_raw - batt_info_min_volt.batt_info_batt_raw);
-                        batt_adj_gain = (short)Math.Round(gain_decimal, MidpointRounding.AwayFromZero);
+						decimal gain_decimal = (decimal)(batt_adj_max_volt_adc_target - batt_adj_min_volt_adc_target) * 16384
+							/ (batt_info_max_volt.batt_info_batt_raw - batt_info_min_volt.batt_info_batt_raw);
+						batt_adj_gain = (short)Math.Round(gain_decimal, MidpointRounding.AwayFromZero);
 
-                        decimal offset_double = batt_adj_max_volt_adc_target - gain_decimal * batt_info_max_volt.batt_info_batt_raw / 16384;
-                        batt_adj_offset = (short)Math.Round(offset_double, MidpointRounding.AwayFromZero);
+						decimal offset_double = batt_adj_max_volt_adc_target - gain_decimal * batt_info_max_volt.batt_info_batt_raw / 16384;
+						batt_adj_offset = (short)Math.Round(offset_double, MidpointRounding.AwayFromZero);
 
-                        onShow_StatusBar(string.Format("batt_info_max_volt.batt_info_batt_raw:{0}, batt_info_min_volt.batt_info_batt_raw:{1}",
-                            batt_info_max_volt.batt_info_batt_raw, batt_info_min_volt.batt_info_batt_raw));
-                        onShow_StatusBar(string.Format("batt_adj_gain:{0}, batt_adj_offset:{1}", batt_adj_gain, batt_adj_offset));
+						onShow_StatusBar(string.Format("batt_info_max_volt.batt_info_batt_raw:{0}, batt_info_min_volt.batt_info_batt_raw:{1}",
+							batt_info_max_volt.batt_info_batt_raw, batt_info_min_volt.batt_info_batt_raw));
+						onShow_StatusBar(string.Format("batt_adj_gain:{0}, batt_adj_offset:{1}", batt_adj_gain, batt_adj_offset));
 
-                        if (batt_adj_min_gain <= batt_adj_gain && batt_adj_gain <= batt_adj_max_gain &&
-                            batt_adj_min_offset <= batt_adj_offset && batt_adj_offset <= batt_adj_max_offset)
-                        {
-                            oProtocolManager.SetBattAdjust(batt_adj_gain, batt_adj_offset);
-                        }
-                        else
-                        {
-                            onShow_Information_Box(string.Format("電池校正值超過範圍 Gain:{0}, Offset:{1}", batt_adj_gain, batt_adj_offset));
-                            onShow_UI_Result(test_status.ERROR);
-                            Test_Mode = test_mode_S4.NULL;
-                        }
-                        break;
-                    }
-                case test_step_S4.Set_Batt_Test_Volt_And_Read_Batt_Info:
-                    {
-                        Debug.WriteLine("flow - Set_Batt_Test_Volt_And_Read_Batt_Info");
-                        onShow_StatusBar("Set_Batt_Test_Volt_And_Read_Batt_Info");
-                        oPowerSupply.Power_supply_start_custom(batt_adj_test_volt.ToString(), GetParam_Value("CURRENT"));
-                        Thread.Sleep(2000);
-                        oProtocolManager.GetBattInfo();
-                        break;
-                    }
-                case test_step_S4.Output_Report:
+						if (batt_adj_min_gain <= batt_adj_gain && batt_adj_gain <= batt_adj_max_gain &&
+							batt_adj_min_offset <= batt_adj_offset && batt_adj_offset <= batt_adj_max_offset)
+						{
+							oProtocolManager.SetBattAdjust(batt_adj_gain, batt_adj_offset);
+						}
+						else
+						{
+							onShow_Information_Box(string.Format("電池校正值超過範圍 Gain:{0}, Offset:{1}", batt_adj_gain, batt_adj_offset));
+							onShow_UI_Result(test_status.ERROR);
+							Test_Mode = test_mode_S4.NULL;
+						}
+						break;
+					}
+				case test_step_S4.Set_Batt_Test_Volt_And_Read_Batt_Info:
+					{
+						Debug.WriteLine("flow - Set_Batt_Test_Volt_And_Read_Batt_Info");
+						onShow_StatusBar("Set_Batt_Test_Volt_And_Read_Batt_Info");
+						oPowerSupply.Power_supply_start_custom(batt_adj_test_volt.ToString(), GetParam_Value("CURRENT"));
+						Thread.Sleep(2000);
+						oProtocolManager.GetBattInfo();
+						break;
+					}
+				case test_step_S4.Output_Report:
 					{
 						TimeSpan timeSpan = new TimeSpan();
 						Debug.WriteLine("Output_Report");
@@ -404,7 +405,13 @@ namespace testwork
 
 						bool Check_encoder_Value = false;
 						if (encoderCalValue == idx5_encoderCalValue) //2403
+						{
 							Check_encoder_Value = true;
+						}
+						else
+						{
+							onShow_Information_Box(string.Format("Encoder Cal check fail {0},{1}", encoderCalValue, idx5_encoderCalValue));
+						}
 
 						bool Check_Indicator_value = false;
 						if ((decimal)(target - 0.01) <= Indicator_value && Indicator_value <= (decimal)(target + 0.01)) //target -1.4
@@ -431,7 +438,9 @@ namespace testwork
 						{
 							result = "FAIL";
 							result_ts = test_status.FAIL;
-						}
+
+							onShow_Information_Box(string.Format("result:FAIL {0},{1},{2},{3}", Check_encoder_Value, Check_Indicator_value, Check_Batt_Adj, no_error));
+                        }
 
 						//DB連線沒有問題，則將測試結果作資料庫寫入
 						SQLControl.ReConnect();
@@ -782,7 +791,9 @@ namespace testwork
 				is_read_MacAdde = false;
 				is_read_IdentificationData = false;
 				Test_Step++;
-				Test_Mode_Run();
+				//Test_Step = test_step_S4.Set_Batt_Max_Volt_And_Read_Batt_Info;
+
+                    Test_Mode_Run();
 			}
 
 

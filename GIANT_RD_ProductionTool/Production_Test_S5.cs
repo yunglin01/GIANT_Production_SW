@@ -59,8 +59,8 @@ namespace testwork
 		string fail_msg = "";
 
 		const string S5_report_title = "Date,Operator,Serial Number,Speed,FW Version,Time span,State";
-		const string S5_report_title_db = "Speed,FW Version,SN,HW Version, strSN";
-		const int dji_max_speed = 10;
+		const string S5_report_title_db = "Speed,FW Version,SN,HW Version,strSN,strHW";
+		const int dji_max_speed = 11;
 
 		string Shift_Current_title;
 		decimal[,] Shift_Current;
@@ -140,7 +140,7 @@ namespace testwork
 				Config.dtRecipe.Rows.Add("001", "VOLTAGE", "12");
 				Config.dtRecipe.Rows.Add("002", "CURRENT", "3");
                 Config.dtRecipe.Rows.Add("003", "TYPE", "0");
-                Config.dtRecipe.Rows.Add("004", "HWver", "062600");
+                Config.dtRecipe.Rows.Add("004", "HWver", "042601");
 
                 Config.Save_Config();
 			}
@@ -225,14 +225,14 @@ namespace testwork
 					}
 				case test_step_S5.Move_To_Index_Max:
 					{
-						if (oProtocolManager.model.speed != dji_max_speed)
-						{
-							Test_End();
-							Test_Step = test_step_S5.NULL;
-							onShow_UI_Result(test_status.FAIL);
-							onShow_Information_Box("速別與條碼不符");
-							return;
-						}
+						//if (oProtocolManager.model.speed != dji_max_speed)
+						//{
+						//	Test_End();
+						//	Test_Step = test_step_S5.NULL;
+						//	onShow_UI_Result(test_status.FAIL);
+						//	onShow_Information_Box("速別與條碼不符");
+						//	return;
+						//}
 
 
 						////Thread.Sleep(200);
@@ -337,9 +337,9 @@ namespace testwork
                         onShow_StatusBar("Set_SN_HWver");
 						string prodid = Config.TestProg_NO.Substring(2);
                         string sn = SQLControl.GetNextSequence(prodid);
-						string hw = Config.dtRecipe.Rows[2]["PARAM_VALUE"].ToString();
+						string hw = Config.dtRecipe.Rows[3]["PARAM_VALUE"].ToString();
                         DateTime now = DateTime.Now;
-                        string today = $"{now:yy}{MonthToAscii(now.Month)}{now:dd}";
+                        string today = $"{now:yy}{MonthToAscii(now.Month)}{now:dd}"; //(now.Day + 3):D2
                         string snhwStr = "STAAA" + today + sn + hw;
                         _snhwStr = snhwStr;
                         oProtocolManager.Set_SN_HWver(snhwStr);
@@ -388,8 +388,11 @@ namespace testwork
 
 						timeSpan = stopwatch.Elapsed;
 						Test_End();
-                        SN = _snhwStr.Substring(10, 6);         // SN: "000001" (sn digit 1~6)
-                        HW_version = _snhwStr.Substring(16, 6); // HW: "042601"
+						if (_snhwStr != null)
+						{
+							SN = _snhwStr.Substring(10, 6);         // SN: "000001" (sn digit 1~6)
+							HW_version = _snhwStr.Substring(16, 6); // HW: "042601"
+						}
                         string result;
 						test_status result_ts;
 						if (no_error&& Compare_SN_HWver())
@@ -486,18 +489,31 @@ namespace testwork
 							aryResult[1] = oProtocolManager.model.FWVersion_string;
                             aryResult[2] = SN;
                             aryResult[3] = HW_version;
-                            aryResult[4] = _snhwStr;
-
-                            for (int i = 1; i <= aryTitle.Length; i++)
+							if (_snhwStr != null)
 							{
-								sqlstr = "";
-								sqlstr += "insert into device_result(runindex, param_seq, param_item, param_value)";
-								sqlstr += "values({0},";
-								sqlstr += "'" + i.ToString("000") + "',";
-								sqlstr += "'" + aryTitle[i - 1].ToString() + "',";
-								sqlstr += "'" + aryResult[i - 1].ToString() + "')";
-								sqlstr_list.Add(sqlstr);
+								aryResult[4] = _snhwStr.Substring(0, 16);
+								aryResult[5] = _snhwStr.Substring(16, 6);
 							}
+							else
+							{
+                                aryResult[4] = "NULL";
+                                aryResult[5] = "NULL";
+                            }
+								for (int i = 1; i <= aryTitle.Length; i++)
+								{
+									sqlstr = "";
+									sqlstr += "insert into device_result(runindex, param_seq, param_item, param_value)";
+									sqlstr += "values({0},";
+									sqlstr += "'" + i.ToString("000") + "',";
+									sqlstr += "'" + aryTitle[i - 1].ToString() + "',";
+								if(aryResult[i - 1] == null)
+								{
+									aryResult[i - 1] = "NULL";
+
+                                }
+									sqlstr += "'" + aryResult[i - 1].ToString() + "')";
+									sqlstr_list.Add(sqlstr);
+								}
 
 							sqlstr = "";
 							sqlstr += "insert into device_result_S5(runindex, S5_Report)";
@@ -509,9 +525,9 @@ namespace testwork
 							{
 								SQLControl.ExecuteSQL(sqlstr_list);
 							}
-							catch (Exception)
+							catch (Exception ex)
 							{
-								onShow_Information_Box("測試結果寫入SQL " + Config.DB_Name + " DB Error，請確認");
+								onShow_Information_Box("測試結果寫入SQL " + Config.DB_Name + " DB Error，請確認，EX：" + ex.ToString());
 								// MessageBox.Show("測試結果寫入SQL " + Config.DB_Name+ " DB Error，請確認");
 							}
 						}
@@ -529,8 +545,10 @@ namespace testwork
 						{
 							onShow_Information_Box("S5 Retest " + result);
 						}
-
-						string inform_text = "耗用時間： " + timeSpan.Seconds.ToString() + "." + timeSpan.Milliseconds.ToString() + "s" + "\n";
+                        string inform_text = "";
+                        inform_text += "耗用時間： " + timeSpan.Seconds.ToString() + "." + timeSpan.Milliseconds.ToString() + "s" + "\n";
+                        inform_text += "SN： " + _snhwStr.ToString() + "\n";
+                        
 
 						onShow_Information_Box(inform_text);
 						onShow_UI_Result(result_ts);

@@ -20,9 +20,9 @@ namespace testwork
 			InitializeComponent();
 
 #if ENABLE_MOTOR_REVERSE
-			this.Title = "GIANT_TORQUE_ProductionTool{Motor Reverse} - (T00.00.06)";
+			this.Title = "GIANT_TORQUE_ProductionTool{Motor Reverse} - (T00.00.08)";
 #else
-			this.Title = "GIANT_TORQUE_ProductionTool - (T00.00.06)";
+			this.Title = "GIANT_TORQUE_ProductionTool - (T00.00.08)";
 #endif
 
 			production_test.Test_Status_Handler += new Production_Test.Test_Status_Event_Handler(UI_result_update);
@@ -46,7 +46,7 @@ namespace testwork
 		}
 		private void UI_result_update(test_status result)
 		{
-			Dispatcher.Invoke(new Action(() =>
+			Dispatcher.BeginInvoke(new Action(() =>
 			{
 				switch (result)
 				{
@@ -109,7 +109,7 @@ namespace testwork
 
 		private void Show_infromion_BOX(string text)
 		{
-			Dispatcher.Invoke(new Action(() =>
+			Dispatcher.BeginInvoke(new Action(() =>
 			{
                
                 if (infromion_BOX.Text == "")
@@ -121,7 +121,7 @@ namespace testwork
 
         private void OnEncoderWarningReceived(string text)
         {
-            Dispatcher.Invoke(new Action(() =>
+            Dispatcher.BeginInvoke(new Action(() =>
             {
                 if (string.IsNullOrEmpty(text))
                 {
@@ -141,7 +141,7 @@ namespace testwork
 			Debug.WriteLine("bar_code = " + data + " len:" + data.Length);
 			if (data.Length > 20) return;
 
-			Dispatcher.Invoke(new Action(() =>
+			Dispatcher.BeginInvoke(new Action(() =>
 			{
 				if (Label_result.Content.ToString() != "")
 		{

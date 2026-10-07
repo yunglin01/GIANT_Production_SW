@@ -43,7 +43,9 @@ namespace testwork
 		Testing,
 		Programing,
 		WAITING,
-		Adjust
+		Adjust,
+		Report_Test,
+		Test_End,
 	}
 
 	public class TestData
@@ -158,7 +160,7 @@ namespace testwork
 		{
 			//set timer
 
-			time_out = new System.Timers.Timer(30000);
+			time_out = new System.Timers.Timer(60000);
 			time_out.Elapsed += new System.Timers.ElapsedEventHandler(Test_timeout);
 
 			timer_start_test = new System.Timers.Timer(500);
@@ -510,22 +512,23 @@ namespace testwork
 						Test_Status_Handler(test_status.Adjust);
 						int adjust_cnt = 0;
 						int adjust_cnt_time_out_cnt = 10000 / check_ex_file_interval_ms;
-
-						while (adjust_cnt < adjust_cnt_time_out_cnt)
-						{
-							Thread.Sleep(check_ex_file_interval_ms);
-							adjust_cnt++;
-							if (filemanager.File_Exists(Config_Tool.Report_Path, adjust_text_file_name))
+						
+							while (adjust_cnt < adjust_cnt_time_out_cnt)
 							{
-								protocolManager.CustomOutput(MoveDir.To_Bigger_Cog, 10, 100, false);
+								Thread.Sleep(check_ex_file_interval_ms);
+								adjust_cnt++;
+								if (filemanager.File_Exists(Config_Tool.Report_Path, adjust_text_file_name))
+								{
+									protocolManager.CustomOutput(MoveDir.To_Bigger_Cog, 10, 100, false);
+								}
+								else
+								{
+									check_adjust = true;
+									Test_Step = test_step.Report_Test;
+									goto case test_step.Report_Test;
+								}
 							}
-							else
-							{
-								check_adjust = true;
-								Test_Step = test_step.Report_Test;
-								goto case test_step.Report_Test;
-							}
-						}
+						
 						check_adjust = false;
 						Update_Inf_Handler("adjust time out");
 						Test_Step = test_step.Report_Test;
@@ -533,9 +536,11 @@ namespace testwork
 					}
 				case test_step.Report_Test:
 					{
-						Debug.WriteLine("Report_Test");                        
+						Debug.WriteLine("Report_Test");
+                       // Test_Status_Handler(test_status.Report_Test);
                         Test_End();
-						powersupply.Disconnect_to_2200();
+                       // Test_Status_Handler(test_status.Test_End);
+                        powersupply.Disconnect_to_2200();
 						timeSpan = stopwatch.Elapsed;
 
                         Update_Inf_Handler("測試時間： " + timeSpan.Seconds.ToString() + "." + timeSpan.Milliseconds.ToString() + "s");

@@ -6,7 +6,7 @@
     <UseWPF>true</UseWPF>
     <Platforms>AnyCPU;x64</Platforms>
     <AssemblyName>GIANT_Assembling_ProductionTool</AssemblyName>
-    <FileVersion>T00.04.02</FileVersion>	  
+    <FileVersion>T00.04.03</FileVersion>	  
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">

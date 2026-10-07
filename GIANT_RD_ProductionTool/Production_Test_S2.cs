@@ -325,19 +325,32 @@ namespace testwork
 
 			try
 			{
-				//取得現在站點與前一站點的測試記錄
-				sqlstr = "";
-				sqlstr += " select *";
-				sqlstr += " from device_run";
-				sqlstr += " where (device_sn_m1 = '" + SerialNumber + "'";
-				// sqlstr += "       or device_sn_m2 = '" + SerialNumber + "'";
-				sqlstr += "       or device_sn_m1 = '" + GearBoxSerialNumber + "')";
-				// sqlstr += "       or device_sn_m2 = '" + GearBoxSerialNumber + "')";
-				sqlstr += " and PRODFLOW_ID = '" + Config.ProdFlow_ID + "'";
-				sqlstr += " and charindex(STEP_ID, '" + Config.Step_ID + "," + Config.Step_ID_Req + "') > 0";
-				sqlstr += " and DEL_FLAG = 'N'";
-				dt = SQLControl.QuerySQL(sqlstr);
-			}
+                //取得現在站點與前一站點的測試記錄
+                //sqlstr = "";
+                //sqlstr += " select *";
+                //sqlstr += " from device_run";
+                //sqlstr += " where (device_sn_m1 = '" + SerialNumber + "'";
+                //// sqlstr += "       or device_sn_m2 = '" + SerialNumber + "'";
+                //sqlstr += "       or device_sn_m1 = '" + GearBoxSerialNumber + "')";
+                //// sqlstr += "       or device_sn_m2 = '" + GearBoxSerialNumber + "')";
+                //sqlstr += " and PRODFLOW_ID = '" + Config.ProdFlow_ID + "'";//"F_RDJ00_01"
+                //sqlstr += " and charindex(STEP_ID, '" + Config.Step_ID + "," + Config.Step_ID_Req + "') > 0";
+                //sqlstr += " and DEL_FLAG = 'N'";
+                //dt = SQLControl.QuerySQL(sqlstr);
+
+                sqlstr = "";
+                sqlstr += " select *";
+                sqlstr += " from device_run";
+                sqlstr += " where ((device_sn_m1 = '" + SerialNumber + "'";
+                sqlstr += "         and PRODFLOW_ID = '" + "F_RDJ00_01" + "'";
+                sqlstr += "         and STEP_ID = '" + Config.Step_ID_Req + "')";
+                sqlstr += "     or (device_sn_m1 = '" + GearBoxSerialNumber + "'";
+                sqlstr += "         and PRODFLOW_ID = '" + Config.ProdFlow_ID + "'";//"F_RGT00_01"
+                sqlstr += "         and STEP_ID = '" + Config.Step_ID + "'))";//"RD_S2"
+                sqlstr += " and DEL_FLAG = 'N'";
+                sqlstr += " order by START_DATE";
+                dt = SQLControl.QuerySQL(sqlstr);
+            }
 			catch (Exception)
 			{
 				onShow_Information_Box("SQL指令無法執行完成，請確認");

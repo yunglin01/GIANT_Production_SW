@@ -7,7 +7,7 @@
     <UseWindowsForms>true</UseWindowsForms>
     <Platforms>AnyCPU;x64</Platforms>
     <AssemblyName>GIANT_RD_ProductionTool</AssemblyName>
-    <ApplicationIcon>Image\TRP_DJI.ico</ApplicationIcon>
+    <ApplicationIcon>TRP_GIANT.ico</ApplicationIcon>
     <StartupObject></StartupObject>
     <Win32Resource />
     <Nullable>disable</Nullable>
@@ -23,7 +23,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Content Include="Image\TRP_DJI.ico" />
+    <Content Include="TRP_GIANT.ico" />
   </ItemGroup>
 
   <ItemGroup>

@@ -276,15 +276,15 @@ internal class ProtocolManager : RD
     }
     public void RequestShiftTo_Target_Pos(int position) //0x79C => Byte 0: 0x0D
     {
-        if (position < 50)
-        {
-            position = 50;
-        }
+        //if (position < 50)
+        //{
+        //    position = 50;
+        //}
 
-        if (position > 4000)
-        {
-            position = 4000;
-        }
+        //if (position > 4000)
+        //{
+        //    position = 4000;
+        //}
         canManager.canWrite((int)Generic_Protocol.ID.GIANT_GEN_CAN_TRP_CMD_REQ_ID, Generic_Protocol.TRP_REQ_SHIFT_TO_TARGET_POS(position));
     }
 
